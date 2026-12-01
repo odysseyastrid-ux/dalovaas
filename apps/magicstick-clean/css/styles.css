@@ -2656,3 +2656,17 @@ body{ transition:background-color .35s ease, color .35s ease; }
 .quote-summary-title{margin:0 0 6px;font-weight:800;}
 .quote-summary ul{margin:0 0 8px;padding:0;list-style:none;display:grid;gap:4px;font-size:14px;}
 .quote-summary-price{margin:0;font-size:14px;font-weight:700;color:#1B7A4B;}
+
+/* Home hero additions: site display font, white, swoosh ticks, spaced from the CTA */
+.hero-photo .lede,.hero-checks,.hero-badge,.hero-talk{font-family:'Instrument Serif','Fraunces',Georgia,serif;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.55);}
+.hero-photo .lede{font-size:clamp(22px,2.4vw,28px);line-height:1.25;}
+.hero-checks{gap:10px;font-weight:400;font-size:clamp(20px,2vw,25px);}
+.hero-checks li{align-items:center;}
+.hero-checks li::before{content:"";flex:none;width:30px;height:15px;background:#fff;filter:drop-shadow(0 1px 6px rgba(0,0,0,.5));
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'%3E%3Cpath d='M0 33 C14 36 26 30 38 18 C50 6 72 -2 100 0 C66 12 50 28 40 40 C32 49 12 52 0 33 Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'%3E%3Cpath d='M0 33 C14 36 26 30 38 18 C50 6 72 -2 100 0 C66 12 50 28 40 40 C32 49 12 52 0 33 Z'/%3E%3C/svg%3E") center/contain no-repeat;}
+.hero-badges{margin:22px 0 34px;gap:12px;}
+.hero-badge{color:#fff;font-weight:400;font-size:clamp(18px,1.8vw,22px);border:1.5px solid rgba(255,255,255,.85);background:rgba(20,16,50,.45);padding:8px 18px;}
+.hero-badge-stars{color:#ffd24a;text-shadow:none;}
+.hero-talk{margin:22px 0 0;font-size:clamp(20px,2vw,24px);}
+.hero-talk .contact-link{color:#fff;font-weight:400;}

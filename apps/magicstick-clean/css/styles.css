@@ -2673,3 +2673,9 @@ body{ transition:background-color .35s ease, color .35s ease; }
 
 /* Google review stars: bright yellow in every theme */
 .greviews-stars,:root[data-theme="dark"] .greviews-stars{color:#FFD60A;text-shadow:0 0 1px rgba(184,134,0,.55),0 1px 6px rgba(255,214,10,.35);}
+
+/* Location "why choose" two-column text */
+.loc-why-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:start;margin-bottom:28px;}
+.loc-why-grid h2{margin:0;font-size:clamp(30px,4.6vw,46px);line-height:1.1;}
+.loc-why-text p{margin:0 0 16px;font-size:17px;line-height:1.65;color:#fff;opacity:.95;}
+@media (max-width:760px){.loc-why-grid{grid-template-columns:1fr;gap:14px;}}

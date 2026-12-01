@@ -2670,3 +2670,6 @@ body{ transition:background-color .35s ease, color .35s ease; }
 .hero-badge-stars{color:#ffd24a;text-shadow:none;}
 .hero-talk{margin:22px 0 0;font-size:clamp(20px,2vw,24px);}
 .hero-talk .contact-link{color:#fff;font-weight:400;}
+
+/* Google review stars: bright yellow in every theme */
+.greviews-stars,:root[data-theme="dark"] .greviews-stars{color:#FFD60A;text-shadow:0 0 1px rgba(184,134,0,.55),0 1px 6px rgba(255,214,10,.35);}

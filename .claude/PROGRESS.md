@@ -9,3 +9,7 @@
 - Did: rebuilt location-{clarence-rockland,ottawa,gatineau}.html + new location-orleans.html (hub card in locations.html, sitemap). Generator logic is one-off; keys are loc.* in js/i18n.js; CSS "Location pages" at end of css/styles.css.
 - Decisions: owner confirmed "created by Louis and Dama, since 2005" and has liability insurance (cards say "Insured", never "bonded"). Logo-only team graphic, no faces. Price stays hidden.
 - Next: quote.html "extras" group + summary card (Urban Mop-style form, price hidden) — not done.
+
+## [2026-12-01] Site-wide motion
+- Did: js/page-motion.js (scroll fade-up with stagger) + CSS "Site-wide motion" at end of css/styles.css (floating bubbles on dark bands, card lift). Added to 20 pages after site-enhancements.js; skipped index (own animations), quote/pay/book/account/admin.
+- Decisions: owner chose "animations of my site" and calm form/payment pages. Disabled with reduced motion; content stays visible without JS.

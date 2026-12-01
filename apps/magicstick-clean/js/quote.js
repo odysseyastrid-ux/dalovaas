@@ -478,7 +478,10 @@ form.addEventListener('submit', async (e) => {
   const freqLowerKeys = { 'Weekly': 'freq.weekly.lower', 'Biweekly': 'freq.biweekly.lower', 'Monthly': 'freq.monthly.lower', 'One-time': 'freq.oneTime.lower' };
   const discountPct = freqDiscounts[frequency] || 0;
   const utm = window.MagicstickUtm ? window.MagicstickUtm.get() : null;
-  const messageWithUtm = utm ? `${message}${message ? '\n\n' : ''}[${window.MagicstickUtm.describe()}]` : message;
+  const extrasPicked = Array.from(document.querySelectorAll('#extrasGroup input:checked')).map((i) => t(`form.extra.${i.value}`));
+  const extrasLine = extrasPicked.length ? `[${t('form.extras')}: ${extrasPicked.join(', ')}]` : '';
+  const messageBase = extrasLine ? `${extrasLine}${message ? '\n' : ''}${message}` : message;
+  const messageWithUtm = utm ? `${messageBase}${message ? '\n\n' : ''}[${window.MagicstickUtm.describe()}]` : messageBase;
 
   setSubmitLoading(true);
 
@@ -580,3 +583,32 @@ form.addEventListener('submit', async (e) => {
   note.hidden = false;
   note.scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
+
+
+// Live summary of the request (price stays hidden: the owner sends a personalized one).
+(function () {
+  const list = document.getElementById('quoteSummaryList');
+  const box = document.getElementById('quoteSummary');
+  const form = document.getElementById('quoteForm');
+  if (!list || !box || !form) return;
+  const opt = (id) => { const el = document.getElementById(id); return el && el.value ? el.options[el.selectedIndex].text : ''; };
+  const active = (id) => { const b = document.querySelector(`#${id} .pill-btn.active, #${id} .pill-btn[aria-pressed="true"], #${id} .pill-btn.selected`); return b ? b.textContent.trim() : ''; };
+  function update() {
+    const rows = [
+      [t('form.summary.service'), opt('qService')],
+      [t('form.summary.frequency'), opt('qFrequency')],
+      [t('form.summary.size'), opt('qSize')],
+      [t('form.bedrooms'), active('bedroomsGroup')],
+      [t('form.bathrooms'), active('bathroomsGroup')],
+      [t('form.homeType'), active('homeTypeGroup')],
+      [t('form.extras'), Array.from(document.querySelectorAll('#extrasGroup input:checked')).map((i) => t(`form.extra.${i.value}`)).join(', ')],
+    ].filter((r) => r[1]);
+    list.replaceChildren(...rows.map(([k, v]) => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = `${k}: `; li.append(b, document.createTextNode(v)); return li; }));
+    box.classList.toggle('has-rows', rows.length > 0);
+  }
+  form.addEventListener('change', update);
+  form.addEventListener('click', () => setTimeout(update, 0));
+  form.addEventListener('reset', () => setTimeout(update, 0));
+  document.addEventListener('magicstick:langchange', update);
+  update();
+})();

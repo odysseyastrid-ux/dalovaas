@@ -13,3 +13,7 @@
 ## [2026-12-01] Site-wide motion
 - Did: js/page-motion.js (scroll fade-up with stagger) + CSS "Site-wide motion" at end of css/styles.css (floating bubbles on dark bands, card lift). Added to 20 pages after site-enhancements.js; skipped index (own animations), quote/pay/book/account/admin.
 - Decisions: owner chose "animations of my site" and calm form/payment pages. Disabled with reduced motion; content stays visible without JS.
+
+## [2026-12-01] Quote form: extras + live summary (Urban Mop-style, price hidden)
+- Did: quote.html extras chips + #quoteSummary; js/quote.js adds "[Extras: …]" line to the message (no backend change) and a live summary IIFE at the end; CSS at end of css/styles.css; keys form.extra*/form.summary*.
+- Not verified: end-to-end submit (human-check blocks headless test); summary rendering verified.

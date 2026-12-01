@@ -260,6 +260,24 @@
         </div>
       </div>
       <div class="field">
+        <label><span data-i18n="form.extras">Extras</span> <span class="optional-tag" data-i18n="common.optional">(optional)</span></label>
+        <div class="extras-grid" id="extrasGroup" role="group" aria-label="Extras">
+          <label class="extra-chip"><input type="checkbox" name="extras" value="oven"><span data-i18n="form.extra.oven">Inside the oven</span></label>
+          <label class="extra-chip"><input type="checkbox" name="extras" value="fridge"><span data-i18n="form.extra.fridge">Inside the fridge</span></label>
+          <label class="extra-chip"><input type="checkbox" name="extras" value="windows"><span data-i18n="form.extra.windows">Interior windows</span></label>
+          <label class="extra-chip"><input type="checkbox" name="extras" value="cabinets"><span data-i18n="form.extra.cabinets">Inside cabinets</span></label>
+          <label class="extra-chip"><input type="checkbox" name="extras" value="baseboards"><span data-i18n="form.extra.baseboards">Baseboards</span></label>
+          <label class="extra-chip"><input type="checkbox" name="extras" value="laundry"><span data-i18n="form.extra.laundry">Laundry (wash and fold)</span></label>
+          <label class="extra-chip"><input type="checkbox" name="extras" value="petHair"><span data-i18n="form.extra.petHair">Extra pet-hair clean-up</span></label>
+          <label class="extra-chip"><input type="checkbox" name="extras" value="balcony"><span data-i18n="form.extra.balcony">Balcony or patio</span></label>
+        </div>
+      </div>
+      <div class="quote-summary" id="quoteSummary" aria-live="polite">
+        <p class="quote-summary-title" data-i18n="form.summary.title">Your request</p>
+        <ul id="quoteSummaryList"></ul>
+        <p class="quote-summary-price" data-i18n="form.summary.price">Your personalized price comes the same day, before anything is booked.</p>
+      </div>
+      <div class="field">
         <label><span data-i18n="form.photos">Photos of your home</span> <span class="optional-tag" data-i18n="common.optional">(optional)</span></label>
         <div class="file-drop-row">
           <label class="file-drop" for="qPhotos">

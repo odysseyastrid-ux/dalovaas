@@ -2646,3 +2646,13 @@ body{ transition:background-color .35s ease, color .35s ease; }
   animation:pmFloat 14s ease-in-out infinite alternate;}
 @keyframes pmFloat{from{transform:translate3d(0,14px,0);}to{transform:translate3d(0,-18px,0);}}
 @media (prefers-reduced-motion:reduce){.loc-areas::before,.loc-why::before,.offer::before{animation:none;}.hub-card:hover,.loc-card:hover,.service-card:hover{transform:none;}}
+
+/* Quote form: extras + live summary */
+.extras-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.extra-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1.5px solid var(--border,#e6e1d7);border-radius:999px;cursor:pointer;font-size:14px;font-weight:600;background:#fff;transition:border-color .15s,background .15s;}
+.extra-chip:has(input:checked){border-color:#6d4aff;background:#efeaff;}
+.extra-chip input{accent-color:#6d4aff;width:16px;height:16px;}
+.quote-summary{margin:6px 0 18px;padding:14px 16px;border-radius:16px;background:#f1faf5;border:1px solid #cfe9db;}
+.quote-summary-title{margin:0 0 6px;font-weight:800;}
+.quote-summary ul{margin:0 0 8px;padding:0;list-style:none;display:grid;gap:4px;font-size:14px;}
+.quote-summary-price{margin:0;font-size:14px;font-weight:700;color:#1B7A4B;}

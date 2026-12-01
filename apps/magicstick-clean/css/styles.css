@@ -2599,3 +2599,13 @@ body{ transition:background-color .35s ease, color .35s ease; }
 /* Top bar used as a notice (closure, holidays) — set from the dashboard. */
 .promo-bar.is-notice{background:#17151F;}
 .promo-bar p.promo-bar-link{margin:0;}
+
+/* Home hero: checks, badges, call line (replaces the old contact line) */
+.hero-checks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;font-weight:600;}
+.hero-checks li{display:flex;gap:10px;align-items:flex-start;}
+.hero-checks li::before{content:"✓";color:#4fd1a5;font-weight:800;}
+.hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0;}
+.hero-badge{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);font-weight:700;font-size:14px;backdrop-filter:blur(6px);}
+.hero-badge-stars{color:#f5b301;letter-spacing:1px;}
+.hero-talk{margin:16px 0 0;font-weight:600;}
+.hero-talk .contact-link{text-decoration:underline;font-weight:800;}

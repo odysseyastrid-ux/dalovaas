@@ -636,11 +636,13 @@
           `<button type="button" class="promo-bar-close" aria-label="${t('zone.dismiss')}">&times;</button>`;
       } else {
         const custom = settings ? pick(settings.promo_text_fr, settings.promo_text_en) : '';
-        bar.innerHTML = `<a class="promo-bar-link" href="quote.html">` +
-          (custom
+        const group = (hidden) => `<span class="promo-group"${hidden ? ' aria-hidden="true"' : ''}>` +
+          `<span class="promo-item">` + (custom
             ? `<span>${esc(custom)}</span>`
             : `<span class="promo-bar-long">${t('promo20.text')}</span><span class="promo-bar-short">${t('promo20.short')}</span>`) +
-          `<span class="promo-bar-cta">${t('promo20.cta')}</span></a>` +
+          `<span class="promo-bar-cta">${t('promo20.cta')}</span></span>` +
+          `<span class="promo-item promo-canada"><span class="promo-leaf">\u{1F341}</span> ${t('promo20.canada')}</span></span>`;
+        bar.innerHTML = `<a class="promo-bar-link promo-marquee" href="quote.html"><span class="promo-track">${group(false)}${group(true)}${group(true)}</span></a>` +
           `<button type="button" class="promo-bar-close" aria-label="${t('zone.dismiss')}">&times;</button>`;
       }
       bar.querySelector('.promo-bar-close').addEventListener('click', () => {

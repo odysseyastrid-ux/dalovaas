@@ -161,6 +161,7 @@
     'lead.continue': { en: 'Continue', fr: 'Continuer' },
     'promo20.text': { en: '<em class="promo-bar-pct">15% off</em> your first cleaning with Magicstick Clean', fr: '<em class="promo-bar-pct">−15 %</em> sur votre premier ménage avec Magicstick Clean' },
     'promo20.short': { en: '<em class="promo-bar-pct">15% off</em> your first cleaning', fr: '<em class="promo-bar-pct">−15 %</em> sur votre 1er ménage' },
+    'promo20.canada': { en: 'Proudly Canadian', fr: 'Fièrement canadien' },
     'promo20.cta': { en: 'Get my free quote →', fr: 'Obtenir mon devis gratuit →' },
     'promo20.terms': { en: 'Offer valid on your first cleaning, one per household (same address, phone or email).', fr: 'Offre valable sur votre premier ménage, une par foyer (même adresse, téléphone ou courriel).' },
     'trust.sameDay': { en: 'Reply the same day', fr: 'Réponse le jour même' },

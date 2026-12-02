@@ -2728,3 +2728,18 @@ body{ transition:background-color .35s ease, color .35s ease; }
   filter:drop-shadow(0 0 1.2px #fff) drop-shadow(0 0 1.2px #fff) drop-shadow(0 2px 6px rgba(0,0,0,.45))!important;}
 .hero-badges{margin:24px 0 30px!important;}
 .hero-badge{font-size:clamp(19px,1.9vw,23px);background:rgba(20,16,50,.65)!important;}
+
+/* Promo bar: scrolling marquee with 15% off + Proudly Canadian (Dec 2, 2026) */
+.promo-bar{padding:8px 44px;overflow:hidden;flex-wrap:nowrap}
+.promo-bar .promo-marquee{display:block;flex:1;min-width:0;overflow:hidden;white-space:nowrap;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.promo-track{display:inline-flex;align-items:center;white-space:nowrap;animation:promo-scroll 28s linear infinite;will-change:transform}
+.promo-marquee:hover .promo-track{animation-play-state:paused}
+.promo-group{display:inline-flex;align-items:center;flex:none}
+.promo-item{display:inline-flex;align-items:center;gap:14px;padding-right:56px}
+.promo-canada{font-size:21px}
+.promo-leaf{display:inline-block;animation:promo-leaf 2.4s ease-in-out infinite}
+@keyframes promo-scroll{to{transform:translateX(-33.3333%)}}
+@keyframes promo-leaf{50%{transform:rotate(14deg) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.promo-track,.promo-leaf{animation:none}.promo-group[aria-hidden]{display:none}.promo-marquee{text-align:center}}
+@media (max-width:640px){.promo-bar{padding:7px 36px}.promo-bar-long,.promo-bar-cta{display:none}.promo-bar-short{display:inline}.promo-item{padding-right:36px}.promo-canada{font-size:17px}}

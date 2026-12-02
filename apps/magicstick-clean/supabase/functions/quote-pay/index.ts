@@ -202,10 +202,28 @@ async function bookStandard(req: Request, body: Record<string, unknown>): Promis
     returning = !!(prev && prev.length);
   }
   const fullAmount = Math.round(rate * hours);
-  const amount = returning ? fullAmount : Math.round(fullAmount * (1 - FIRST_CLEAN_DISCOUNT));
+  // Options (service_addons): priced here from the table, never from the browser. They are not discounted.
+  const wanted = Array.isArray(body.addons) ? (body.addons as unknown[]).slice(0, 12) : [];
+  let optionsCents = 0;
+  const optionLines: string[] = [];
+  if (wanted.length) {
+    const ids = wanted.map((w) => str((w as Record<string, unknown>)?.id, 40)).filter(Boolean);
+    const { data: rows } = await supabase.from("service_addons").select("id, name, name_fr, price_cents").eq("active", true).in("id", ids);
+    const used = new Set<string>();
+    for (const w of wanted as Array<Record<string, unknown>>) {
+      const r = (rows ?? []).find((x: { id: string }) => x.id === str(w?.id, 40));
+      if (!r || used.has(r.id)) continue; // each option counts once
+      used.add(r.id);
+      const qty = Math.max(1, Math.min(20, Math.floor(Number(w.qty) || 1)));
+      optionsCents += r.price_cents * qty;
+      optionLines.push(`${lang === "fr" && r.name_fr ? r.name_fr : r.name}${qty > 1 ? ` x${qty}` : ""}`);
+    }
+  }
+  const amount = (returning ? fullAmount : Math.round(fullAmount * (1 - FIRST_CLEAN_DISCOUNT))) + optionsCents;
   const hoursTxt = String(hours).replace(".", lang === "fr" ? "," : ".");
   const promo = returning ? "" : (lang === "fr" ? ` Rabais premier ménage −15 % inclus (prix régulier ${cad(fullAmount, "fr")}).` : ` First-cleaning 15% off included (regular price ${cad(fullAmount, "en")}).`);
-  const note = (lang === "fr" ? `Ménage standard de ${hoursTxt} h, le ${date} (${time}).` : `Standard cleaning, ${hoursTxt} h, on ${date} (${time}).`) + promo;
+  const optTxt = optionLines.length ? (lang === "fr" ? ` Options : ${optionLines.join(", ")} (${cad(optionsCents, "fr")}).` : ` Options: ${optionLines.join(", ")} (${cad(optionsCents, "en")}).`) : "";
+  const note = (lang === "fr" ? `Ménage standard de ${hoursTxt} h, le ${date} (${time}).` : `Standard cleaning, ${hoursTxt} h, on ${date} (${time}).`) + promo + optTxt;
   let code = "";
   let row: { id: string } | null = null;
   for (let i = 0; i < 3 && !row; i++) {

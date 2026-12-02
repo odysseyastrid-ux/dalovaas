@@ -32,4 +32,24 @@
       paint();
     })
     .catch(() => {});
+
+  // Options (add-ons) of the standard cleaning, from the dashboard.
+  let opts = [];
+  const unit = { window: 'prices.unit.window', room: 'prices.unit.room', load: 'prices.unit.load' };
+  function paintOpts() {
+    const ul = document.getElementById('pOptions');
+    if (!ul) return;
+    const T = (k) => (window.MagicstickI18N ? window.MagicstickI18N.t(k) : k);
+    ul.replaceChildren(...opts.map((o) => {
+      const li = document.createElement('li');
+      const n = document.createElement('span'); n.textContent = lang() === 'fr' && o.name_fr ? o.name_fr : o.name;
+      const p = document.createElement('b'); p.textContent = fmt(o.price_cents) + (unit[o.unit] ? ' / ' + T(unit[o.unit]) : '');
+      li.append(n, p); return li;
+    }));
+  }
+  document.addEventListener('magicstick:langchange', paintOpts);
+  if (url && key) {
+    fetch(`${url}/rest/v1/service_addons?active=eq.true&select=id,name,name_fr,price_cents,unit&order=sort_order`, { headers: { apikey: key, Authorization: `Bearer ${key}` } })
+      .then((r) => (r.ok ? r.json() : [])).then((rows) => { opts = Array.isArray(rows) ? rows : []; paintOpts(); }).catch(() => {});
+  }
 })();

@@ -36,3 +36,9 @@
 ## [2026-12-02] First-clean discount 20% -> 15%
 - Did: site texts (i18n, promo bar, popup, prices page), js/book.js (x0.85), admin calculator default 15, quote-pay FIRST_CLEAN_DISCOUNT 0.15 (DEPLOYED v7), tests updated (126 pass), CLAUDE/GUIDE/STRATEGIE docs, DB rows (ai_knowledge owner/client, 2 plan_tasks) updated.
 - NOT deployed yet: edge functions submit-form (lead email still says 20% until redeployed) and owner-agent (Bulle prompt still says 20%). Code already changed in repo; deploy with mcp__Supabase__deploy_edge_function (full files: index.ts + guard.ts / index.ts + logic.ts).
+
+## [2026-12-02] Standard-cleaning options + email redesign
+- Options (service_addons: oven, fridge, cabinets, baseboards, windows/window, walls/room, laundry/load, pet) on book.html (checkboxes + qty, total live) and prices.html; quote-pay v8 prices them server-side (not discounted, each once, qty<=20). Test added (127 pass). Migration 0040 = revoke anon writes only.
+- Emails: assets/images/logo-email.png regenerated from favicon.svg (violet check); send-auth-email v12 redesigned (violet bar, bilingual FR line, logo from magicstickclean.ca).
+- Sender avatar in inboxes cannot be set in code (needs BIMI + paid VMC, or a Google Workspace account photo) — told the owner.
+- Still pending: redeploy submit-form (lead email says 20%) and owner-agent (prompt says 20%) — code already says 15%.

@@ -228,3 +228,19 @@ Deno.test("partnerDue: deposit first, then the invoiced balance", async () => {
   q.paid_at = "2026-11-28T10:00:00Z";
   assert.equal(partnerDue(q).paid, true);
 });
+
+Deno.test("book_standard adds options priced from the table (not discounted, quantity capped, unknown ids ignored)", async () => {
+  seed();
+  state.table("services").push({ id: "standard", base_price_cents: 9000, duration_minutes: 180, active: true });
+  state.table("service_addons").push(
+    { id: "inside-oven", name: "Inside the Oven", name_fr: "Intérieur du four", price_cents: 3500, active: true },
+    { id: "interior-windows", name: "Interior Windows", name_fr: "Fenêtres intérieures", price_cents: 700, active: true },
+    { id: "off", name: "Off", price_cents: 99999, active: false },
+  );
+  const r = await call(booking({ addons: [{ id: "inside-oven", qty: 1 }, { id: "interior-windows", qty: 99 }, { id: "nope", qty: 1 }, { id: "off", qty: 1 }, { id: "inside-oven", qty: 0 }] }));
+  assert.equal(r.status, 200);
+  const row = state.table("quote_requests").find((q) => q.pay_code === r.json.code)!;
+  // 13430 (4 h, -15%) + oven 3500 + windows 700 x 20 (capped); the repeated oven is ignored
+  assert.equal(row.quoted_amount_cents, 13430 + 3500 + 14000);
+  assert.match(row.quote_note, /Options/);
+});

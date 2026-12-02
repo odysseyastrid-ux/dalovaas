@@ -19,11 +19,56 @@
   const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
   const isPhone = (v) => v.replace(/\D/g, '').length >= 10;
 
+  let addons = [];            // active options from the dashboard (service_addons)
+  const picked = {};          // option id -> quantity
+  const optionsTotal = () => addons.reduce((sum, a) => sum + (picked[a.id] || 0) * a.price_cents, 0);
+
   function renderTotal() {
     if (rateCents === null) { $('bookTotal').textContent = '…'; return; }
     const full = Math.round(rateCents * hours());
-    $('bookTotal').innerHTML = `<s>${money(full)}</s> ${money(Math.round(full * 0.85))}`;
-    $('bookRate').textContent = t('book.rateLine', { hours: String(hours()).replace('.', lang() === 'fr' ? ',' : '.'), rate: money(rateCents) }) + ' · ' + t('book.firstDiscount');
+    const opts = optionsTotal();
+    const first = Math.round(full * 0.85) + opts;
+    $('bookTotal').innerHTML = `<s>${money(full + opts)}</s> ${money(first)}`;
+    $('bookRate').textContent = t('book.rateLine', { hours: String(hours()).replace('.', lang() === 'fr' ? ',' : '.'), rate: money(rateCents) }) + ' · ' + t('book.firstDiscount') + (opts ? ' · ' + t('book.optionsLine', { amount: money(opts) }) : '');
+  }
+
+  const unitKey = { flat: 'book.unit.flat', window: 'book.unit.window', room: 'book.unit.room', load: 'book.unit.load' };
+  function renderOptions() {
+    const box = $('bOptionsList');
+    $('bookOptionsField').hidden = !addons.length;
+    box.replaceChildren(...addons.map((a) => {
+      const row = document.createElement('label');
+      row.className = 'book-option';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = !!picked[a.id];
+      const name = document.createElement('span');
+      name.className = 'book-option-name';
+      name.textContent = lang() === 'fr' && a.name_fr ? a.name_fr : a.name;
+      const price = document.createElement('span');
+      price.className = 'book-option-price';
+      price.textContent = `${money(a.price_cents)}${a.unit && a.unit !== 'flat' ? ' / ' + t(unitKey[a.unit] || 'book.unit.flat') : ''}`;
+      row.append(cb, name, price);
+      const qty = document.createElement('input');
+      qty.type = 'number'; qty.min = '1'; qty.max = '20'; qty.value = String(picked[a.id] || 1);
+      qty.className = 'book-option-qty';
+      qty.setAttribute('aria-label', name.textContent);
+      qty.hidden = !(a.unit && a.unit !== 'flat') || !cb.checked;
+      const sync = () => { picked[a.id] = cb.checked ? Math.max(1, Math.min(20, parseInt(qty.value, 10) || 1)) : 0; qty.hidden = !(a.unit && a.unit !== 'flat') || !cb.checked; renderTotal(); };
+      cb.addEventListener('change', sync); qty.addEventListener('input', sync);
+      row.append(qty);
+      return row;
+    }));
+  }
+
+  async function loadOptions() {
+    try {
+      const res = await fetch(`${cfg.SUPABASE_URL}/rest/v1/service_addons?active=eq.true&select=id,name,name_fr,price_cents,unit&order=sort_order`, { headers: { apikey: cfg.SUPABASE_ANON_KEY } });
+      const rows = await res.json();
+      addons = Array.isArray(rows) ? rows : [];
+    } catch (_) { addons = []; }
+    renderOptions();
+    renderTotal();
   }
 
   async function loadRate() {
@@ -37,6 +82,7 @@
       rateCents = MIN_RATE;
     }
     renderTotal();
+    loadOptions();
   }
 
   const guard = window.MagicstickFormGuard ? window.MagicstickFormGuard.attach($('bookFormGuard')) : () => 'ok';
@@ -76,6 +122,7 @@
           action: 'book_standard', lang: lang(), name: $('bName').value.trim(), phone, email,
           address: $('bAddress').value.trim(), zone: $('bZone').value, preferred_date: date,
           preferred_time: $('bTime').value, frequency: $('bFrequency').value, hours: hours(), message: $('bMessage').value.trim(),
+          addons: Object.entries(picked).filter(([, q]) => q > 0).map(([id, qty]) => ({ id, qty })),
           website: g === 'honeypot' ? 'x' : '',
         }),
       });
@@ -94,6 +141,7 @@
   });
 
   $('bHours').addEventListener('change', renderTotal);
+  document.addEventListener('magicstick:langchange', () => { renderOptions(); renderTotal(); });
   document.addEventListener('magicstick:langchange', renderTotal);
   loadRate();
 })();

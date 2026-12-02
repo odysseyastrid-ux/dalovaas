@@ -2743,3 +2743,25 @@ body{ transition:background-color .35s ease, color .35s ease; }
 @keyframes promo-leaf{50%{transform:rotate(14deg) scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.promo-track,.promo-leaf{animation:none}.promo-group[aria-hidden]{display:none}.promo-marquee{text-align:center}}
 @media (max-width:640px){.promo-bar{padding:7px 36px}.promo-bar-long,.promo-bar-cta{display:none}.promo-bar-short{display:inline}.promo-item{padding-right:36px}.promo-canada{font-size:17px}}
+
+/* Extras chips readable in both themes */
+.extra-chip{color:#1f2937}
+[data-theme="dark"] .extra-chip{background:#111827;color:#f3f4f6;border-color:#374151}
+[data-theme="dark"] .extra-chip:has(input:checked){background:#2a1f5c;border-color:#8b6dff}
+/* "I'm not a robot": verification box in the style of modern bot checks (square tick, spinner, green success) */
+.human-box{max-width:300px;width:100%;min-height:64px;padding:10px 16px;border-radius:6px;background:#fafafa;border:1px solid #d6d6d6;gap:14px;box-shadow:none}
+.human-box:hover{border-color:#b5b5b5;box-shadow:none}
+.human-tick{flex:0 0 26px;height:26px;border-radius:4px;border:2px solid #767676;background:#fff}
+.human-tick svg{inset:-2px;width:26px;height:26px}
+.human-ring circle{stroke:#f38020;stroke-width:3}
+.human-text{font-size:15px;font-weight:500}
+.human-box.is-verifying .human-tick{border-color:transparent;background:transparent}
+.human-box.is-verified .human-tick{background:#1a8f3c;border-color:#1a8f3c;transform:none;border-radius:50%}
+.human-box.is-verified .human-text{display:none}
+.human-box.is-verified .human-status{font-size:17px;font-weight:600;color:#1a7f37}
+.human-box.is-verified{border-color:#b7dfc4;background:#f3fbf5}
+.human-lock{margin-left:auto;stroke:#6b7280}
+[data-theme="dark"] .human-box{background:#1f1f1f;border-color:#444;color:#f3f4f6}
+[data-theme="dark"] .human-tick{background:#262626;border-color:#9a9a9a}
+[data-theme="dark"] .human-box.is-verified{background:#14261a;border-color:#245a35}
+[data-theme="dark"] .human-box.is-verified .human-status{color:#6fe39a}

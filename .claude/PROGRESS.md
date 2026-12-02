@@ -47,3 +47,4 @@
 - submit-form (v14) et owner-agent (v2) publiés : les courriels de prospects et Bulle disent 15 %. Plus rien en attente.
 - Accueil et devis allégés : ticks violets style Nike, scrim plus foncé, retrait du badge Canada et de « Prefer to talk » ; quote.html sans avis ni cartes latérales (3 pastilles), résumé lisible en thème clair/sombre.
 - Barre violette : défilement animé « 15 % off » + « Fièrement canadien » (marquee, pause au survol, sans animation si mouvement réduit).
+- Devis : rabais affichés par fréquence (15 % 1er ménage, 12,5/10/5 %), pastilles extras lisibles en thème sombre, vérification « je ne suis pas un robot » refaite style Turnstile (case carrée, « Success! »).

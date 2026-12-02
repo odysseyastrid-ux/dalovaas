@@ -593,10 +593,12 @@ form.addEventListener('submit', async (e) => {
   if (!list || !box || !form) return;
   const opt = (id) => { const el = document.getElementById(id); return el && el.value ? el.options[el.selectedIndex].text : ''; };
   const active = (id) => { const b = document.querySelector(`#${id} .pill-btn.active, #${id} .pill-btn[aria-pressed="true"], #${id} .pill-btn.selected`); return b ? b.textContent.trim() : ''; };
+  const discountText = () => ({ 'One-time': 'form.discount.first', Monthly: 'form.discount.monthly', Biweekly: 'form.discount.biweekly', Weekly: 'form.discount.weekly' }[document.getElementById('qFrequency').value] || '');
   function update() {
     const rows = [
       [t('form.summary.service'), opt('qService')],
       [t('form.summary.frequency'), opt('qFrequency')],
+      [t('form.summary.discount'), discountText() ? t(discountText()) : ''],
       [t('form.summary.size'), opt('qSize')],
       [t('form.bedrooms'), active('bedroomsGroup')],
       [t('form.bathrooms'), active('bathroomsGroup')],

@@ -42,3 +42,6 @@
 - Emails: assets/images/logo-email.png regenerated from favicon.svg (violet check); send-auth-email v12 redesigned (violet bar, bilingual FR line, logo from magicstickclean.ca).
 - Sender avatar in inboxes cannot be set in code (needs BIMI + paid VMC, or a Google Workspace account photo) — told the owner.
 - Still pending: redeploy submit-form (lead email says 20%) and owner-agent (prompt says 20%) — code already says 15%.
+
+## 2 déc 2026 — rabais 15 % partout
+- submit-form (v14) et owner-agent (v2) publiés : les courriels de prospects et Bulle disent 15 %. Plus rien en attente.

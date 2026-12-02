@@ -2765,3 +2765,28 @@ body{ transition:background-color .35s ease, color .35s ease; }
 [data-theme="dark"] .human-tick{background:#262626;border-color:#9a9a9a}
 [data-theme="dark"] .human-box.is-verified{background:#14261a;border-color:#245a35}
 [data-theme="dark"] .human-box.is-verified .human-status{color:#6fe39a}
+
+/* Clean Express (Dec 2, 2026) */
+.express-kicker{margin:0 0 8px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;opacity:.95}
+.express-price{display:inline-block;margin:6px 0 14px;padding:8px 18px;border-radius:999px;background:#fff;color:#4b3bd6;font-weight:800;font-size:17px;box-shadow:0 4px 16px rgba(17,24,39,.18)}
+.express-points{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px;text-align:left;max-width:460px;margin-inline:auto}
+.express-points li{display:flex;gap:10px;align-items:center;font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.express-points li::before{content:"";flex:none;width:28px;height:14px;background:linear-gradient(135deg,#fff,#d9ccff);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'%3E%3Cpath d='M0 33 C14 36 26 30 38 18 C50 6 72 -2 100 0 C66 12 50 28 40 40 C32 49 12 52 0 33 Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'%3E%3Cpath d='M0 33 C14 36 26 30 38 18 C50 6 72 -2 100 0 C66 12 50 28 40 40 C32 49 12 52 0 33 Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.express-sent{padding:34px 24px;text-align:center;background:#fff;color:#1f2937;border-radius:24px;box-shadow:0 12px 40px rgba(17,24,39,.15)}
+.express-sent h2{margin:10px 0 6px}
+[data-theme="dark"] .express-sent{background:#111827;color:#f3f4f6}
+.navlinks a.nav-express,.mobile-menu a.nav-express{font-weight:800;color:#6d3df0}
+.navlinks a.nav-express::before,.mobile-menu a.nav-express::before{content:"⚡";margin-right:4px}
+[data-theme="dark"] .navlinks a.nav-express{color:#c4a8ff}
+
+.express-rate{margin:-6px 0 14px;font-weight:800;color:#6d3df0}
+[data-theme="dark"] .express-rate{color:#c4a8ff}
+/* Express page sits on the cream page background: dark text, violet swoosh ticks */
+.express-kicker{color:#6d3df0;opacity:1}
+.express-points{margin-inline:0;margin-bottom:22px;max-width:520px}
+.express-points li{color:#1f2937;text-shadow:none}
+.express-points li::before{background:linear-gradient(135deg,#b794ff,#7c3aed)}
+[data-theme="dark"] .express-kicker{color:#c4a8ff}
+[data-theme="dark"] .express-points li{color:#f3f4f6}

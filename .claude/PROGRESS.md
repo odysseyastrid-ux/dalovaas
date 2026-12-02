@@ -48,3 +48,4 @@
 - Accueil et devis allégés : ticks violets style Nike, scrim plus foncé, retrait du badge Canada et de « Prefer to talk » ; quote.html sans avis ni cartes latérales (3 pastilles), résumé lisible en thème clair/sombre.
 - Barre violette : défilement animé « 15 % off » + « Fièrement canadien » (marquee, pause au survol, sans animation si mouvement réduit).
 - Devis : rabais affichés par fréquence (15 % 1er ménage, 12,5/10/5 %), pastilles extras lisibles en thème sombre, vérification « je ne suis pas un robot » refaite style Turnstile (case carrée, « Success! »).
+- Clean Express : page express.html (55 $/h Standard, 65 $/h Grand ménage ; autres services à 55 ou 65), formulaire via submit-quote (message « CLEAN EXPRESS »), bouton ⚡ dans le menu de toutes les pages, sitemap. Prix par service dans data-rate de express.html.

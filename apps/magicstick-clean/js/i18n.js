@@ -18,6 +18,7 @@
     'nav.serviceArea': { en: 'Service area', fr: 'Zone desservie' },
     'nav.bookOnline': { en: 'Book online', fr: 'Réserver en ligne' },
     'nav.express': { en: 'Clean Express', fr: 'Clean Express' },
+    'nav.expressAria': { en: 'Clean Express: same-day urgent cleaning', fr: 'Clean Express : ménage urgent le jour même' },
     'express.kicker': { en: 'Clean Express · same-day cleaning', fr: 'Clean Express · ménage le jour même' },
     'express.title': { en: 'Guests tonight? Move-out tomorrow? We\'ve got it.', fr: 'Invités ce soir ? Fin de bail demain ? On s\'en occupe.' },
     'express.lede': { en: 'Urgent cleaning, handled by the owner\'s team. Tell us what you need: we reply within 30 minutes, 8 am to 8 pm, and come the same day when we confirm.', fr: 'Un ménage urgent, pris en charge par l\'équipe. Dites-nous ce qu\'il vous faut : nous répondons en 30 minutes, de 8 h à 20 h, et nous venons le jour même quand nous confirmons.' },

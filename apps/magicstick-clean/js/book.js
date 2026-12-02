@@ -22,7 +22,7 @@
   function renderTotal() {
     if (rateCents === null) { $('bookTotal').textContent = '…'; return; }
     const full = Math.round(rateCents * hours());
-    $('bookTotal').innerHTML = `<s>${money(full)}</s> ${money(Math.round(full * 0.8))}`;
+    $('bookTotal').innerHTML = `<s>${money(full)}</s> ${money(Math.round(full * 0.85))}`;
     $('bookRate').textContent = t('book.rateLine', { hours: String(hours()).replace('.', lang() === 'fr' ? ',' : '.'), rate: money(rateCents) }) + ' · ' + t('book.firstDiscount');
   }
 

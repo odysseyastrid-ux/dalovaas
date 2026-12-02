@@ -32,3 +32,7 @@
 
 ## [2026-12-02] Discount rule: no stacking
 - Rule: first standard clean = 20% off the one-time rate (existing, quote-pay/book); from visit 2 the recurring rate (12.5/10/5%) applies; never both. Written on prices.html (pp.firstTitle/Text/Ex, live example from the services rate).
+
+## [2026-12-02] First-clean discount 20% -> 15%
+- Did: site texts (i18n, promo bar, popup, prices page), js/book.js (x0.85), admin calculator default 15, quote-pay FIRST_CLEAN_DISCOUNT 0.15 (DEPLOYED v7), tests updated (126 pass), CLAUDE/GUIDE/STRATEGIE docs, DB rows (ai_knowledge owner/client, 2 plan_tasks) updated.
+- NOT deployed yet: edge functions submit-form (lead email still says 20% until redeployed) and owner-agent (Bulle prompt still says 20%). Code already changed in repo; deploy with mcp__Supabase__deploy_edge_function (full files: index.ts + guard.ts / index.ts + logic.ts).

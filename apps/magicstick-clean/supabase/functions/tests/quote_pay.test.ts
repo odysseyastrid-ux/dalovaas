@@ -137,7 +137,7 @@ Deno.test("book_standard prices on the server (rate floor $39.50/h) and returns 
   assert.equal(r.status, 200);
   assert.match(r.json.code, /^[A-HJ-NP-Z2-9]{10}$/);
   const row = state.table("quote_requests").find((q) => q.pay_code === r.json.code)!;
-  assert.equal(row.quoted_amount_cents, 12640); // 4 h x $39.50 = $158, -20% first cleaning; never the browser's number
+  assert.equal(row.quoted_amount_cents, 13430); // 4 h x $39.50 = $158, -15% first cleaning; never the browser's number
   assert.equal(r.json.first_discount, true);
   assert.equal(row.source, "booking");
   assert.equal(row.service, "Standard Cleaning");
@@ -149,7 +149,7 @@ Deno.test("book_standard uses a higher service rate when the owner sets one", as
   seed();
   state.table("services").push({ id: "standard", base_price_cents: 13500, duration_minutes: 180, active: true });
   const r = await call(booking({ hours: 3.5 }));
-  assert.equal(state.table("quote_requests").find((q) => q.pay_code === r.json.code)!.quoted_amount_cents, 12600); // 3.5 h x $45 = $157.50, -20%
+  assert.equal(state.table("quote_requests").find((q) => q.pay_code === r.json.code)!.quoted_amount_cents, 13388); // 3.5 h x $45 = $157.50, -15%
 });
 
 Deno.test("book_standard rejects bad input and saves nothing for bots", async () => {

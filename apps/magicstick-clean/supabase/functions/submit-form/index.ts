@@ -131,8 +131,8 @@ async function handleNewsletter(body: Record<string, unknown>, fr: boolean) {
     email,
     fr ? "Bienvenue dans l’infolettre Magicstick Clean" : "Welcome to the Magicstick Clean newsletter",
     fr
-      ? `Bonjour,\n\nMerci de vous être inscrit à l’infolettre Magicstick Clean ! Vous recevrez à l’occasion des conseils de ménage et nos offres saisonnières, jamais de pourriel.\n\nVotre premier ménage est à −20 % : demandez votre devis gratuit sur https://magicstickclean.ca/quote.html (réponse le jour même), ou réservez un ménage standard sur https://magicstickclean.ca/book.html.\n\nVous ne voulez plus recevoir nos courriels ? Répondez simplement « désabonner » à ce message.\n\n${SIGNATURE_FR}`
-      : `Hi,\n\nThanks for subscribing to the Magicstick Clean newsletter! You'll get occasional cleaning tips and seasonal offers — never spam.\n\nYour first cleaning is 20% off: get your free quote at https://magicstickclean.ca/quote.html (same-day reply), or book a standard cleaning at https://magicstickclean.ca/book.html.\n\nDon't want these emails anymore? Just reply "unsubscribe" to this message.\n\n${SIGNATURE_EN}`,
+      ? `Bonjour,\n\nMerci de vous être inscrit à l’infolettre Magicstick Clean ! Vous recevrez à l’occasion des conseils de ménage et nos offres saisonnières, jamais de pourriel.\n\nVotre premier ménage est à −15 % : demandez votre devis gratuit sur https://magicstickclean.ca/quote.html (réponse le jour même), ou réservez un ménage standard sur https://magicstickclean.ca/book.html.\n\nVous ne voulez plus recevoir nos courriels ? Répondez simplement « désabonner » à ce message.\n\n${SIGNATURE_FR}`
+      : `Hi,\n\nThanks for subscribing to the Magicstick Clean newsletter! You'll get occasional cleaning tips and seasonal offers — never spam.\n\nYour first cleaning is 15% off: get your free quote at https://magicstickclean.ca/quote.html (same-day reply), or book a standard cleaning at https://magicstickclean.ca/book.html.\n\nDon't want these emails anymore? Just reply "unsubscribe" to this message.\n\n${SIGNATURE_EN}`,
   );
   return json({ ok: true });
 }
@@ -186,10 +186,10 @@ async function handleLead(req: Request, body: Record<string, unknown>, fr: boole
   if (mailOk) {
     await sendEmail(
       email,
-      fr ? "Votre rabais de 20 % chez Magicstick Clean" : "Your 20% off at Magicstick Clean",
+      fr ? "Votre rabais de 15 % chez Magicstick Clean" : "Your 15% off at Magicstick Clean",
       fr
-        ? `Bonjour ${name},\n\nMerci ! Votre premier ménage avec Magicstick Clean est à −20 %.\n\nDemandez votre devis gratuit (2 minutes, réponse le jour même) : https://magicstickclean.ca/quote.html\nOu réservez un ménage standard en ligne : https://magicstickclean.ca/book.html\n\nVous ne voulez plus recevoir nos offres ? Répondez simplement « désabonner » à ce courriel.\n\n${SIGNATURE_FR}`
-        : `Hi ${name},\n\nThanks! Your first cleaning with Magicstick Clean is 20% off.\n\nGet your free quote (2 minutes, same-day reply): https://magicstickclean.ca/quote.html\nOr book a standard cleaning online: https://magicstickclean.ca/book.html\n\nDon't want our offers anymore? Just reply "unsubscribe" to this email.\n\n${SIGNATURE_EN}`,
+        ? `Bonjour ${name},\n\nMerci ! Votre premier ménage avec Magicstick Clean est à −15 %.\n\nDemandez votre devis gratuit (2 minutes, réponse le jour même) : https://magicstickclean.ca/quote.html\nOu réservez un ménage standard en ligne : https://magicstickclean.ca/book.html\n\nVous ne voulez plus recevoir nos offres ? Répondez simplement « désabonner » à ce courriel.\n\n${SIGNATURE_FR}`
+        : `Hi ${name},\n\nThanks! Your first cleaning with Magicstick Clean is 15% off.\n\nGet your free quote (2 minutes, same-day reply): https://magicstickclean.ca/quote.html\nOr book a standard cleaning online: https://magicstickclean.ca/book.html\n\nDon't want our offers anymore? Just reply "unsubscribe" to this email.\n\n${SIGNATURE_EN}`,
     );
   }
   return json({ ok: true, already });

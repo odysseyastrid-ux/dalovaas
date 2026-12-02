@@ -62,9 +62,9 @@ All bookings have a **3-hour minimum**. Prices below are hourly; the site shows 
 
 - **Recurring plans** (weekly / biweekly / monthly) on eligible services drop to
   **$27/h = 10% off**, for as long as the plan is kept.
-- **First cleaning: 20% off** (owner's offer, Nov 4, 2026), one per household (same address,
+- **First cleaning: 15% off** (owner's offer, Nov 4, 2026), one per household (same address,
   phone or email). Applied by `quote-pay` on `book.html` (skipped if that phone/email already
-  paid a quote) and pre-filled at 20% in the dashboard calculator for new clients. Promoted by a
+  paid a quote) and pre-filled at 15% in the dashboard calculator for new clients. Promoted by a
   dismissible bar on every page (`initPromoBar` in site-enhancements.js), the area popup
   (`js/zone-popup.js`, quote + booking pages) and Louis (via `ai_knowledge` row `client`).
   Honest conversion only: trust strip (same-day reply, free re-clean guarantee, eco supplies,
@@ -72,7 +72,7 @@ All bookings have a **3-hour minimum**. Prices below are hourly; the site shows 
 - **Lead capture** (Nov 2026): the area popup's step 3 asks for a name + email or phone with a
   required, unticked consent box (CASL). `submit-form` form `lead` saves it in
   `newsletter_subscribers` (`source = 'popup'`, `consent_at`, `consent_version`
-  `popup-optin-v1`, migration 0025), emails the owner ("Nouveau prospect") and the visitor (20%
+  `popup-optin-v1`, migration 0025), emails the owner ("Nouveau prospect") and the visitor (15%
   offer). Dashboard → **Prospects** lists them with CSV export. Offers go only to rows with a
   consent date (or newsletter sign-ups) and not unsubscribed.
 - The payment page is called **"Pay my order / Payer ma commande"**; the pay code is shown to

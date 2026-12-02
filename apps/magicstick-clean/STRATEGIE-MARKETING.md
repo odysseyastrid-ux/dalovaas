@@ -23,7 +23,7 @@
 - Environ **27 visites** sur le site depuis le 17 novembre, presque toutes « directes ».
   Autrement dit, **personne n'arrive par Google** pour l'instant.
 - **1 avis Google** (5,0).
-- Le site est prêt : demande de prix, paiement, cartes-cadeaux, rabais de 20 % sur le premier ménage.
+- Le site est prêt : demande de prix, paiement, cartes-cadeaux, rabais de 15 % sur le premier ménage.
 
 **Le problème n'est pas le site, c'est la visibilité.** Les gens ne peuvent pas choisir
 une entreprise qu'ils ne voient pas.
@@ -85,7 +85,7 @@ Source : ottawaservicedirectory.ca (Orléans), d'après les avis Google.
 | Lents à répondre (formulaires, centres d'appel) | **Réponse le jour même**, par texto |
 | Presque tous **en anglais seulement** à Orléans et Ottawa | **Bilingue** : un atout énorme à Orléans, à Rockland et à Gatineau |
 | Personnes seules peu fiables : ne reviennent plus, gardent la clé (plaintes sur Reddit à Orléans) | Une vraie entreprise : site, paiement sécurisé, reçu, rappel la veille, prix clair avant |
-| Les franchises sont chères et rigides | Prix personnalisé, produits inclus, 20 % de rabais sur le premier ménage |
+| Les franchises sont chères et rigides | Prix personnalisé, produits inclus, 15 % de rabais sur le premier ménage |
 | Presque personne à Clarence-Rockland | Vous êtes **l'entreprise locale de Rockland** |
 
 ### Votre message (à répéter partout)
@@ -124,9 +124,9 @@ Sans montrer votre visage, la confiance vient de :
 
 - [ ] **100 dépliants (1 h).** Quartiers de maisons à Rockland, par exemple Morris Village et
   autour de la rue Laurier. Avec un **code QR** vers le formulaire de prix, et l'offre
-  « 20 % sur le premier ménage ». Coût : environ 25 à 40 $ chez Vistaprint ou Staples.
+  « 15 % sur le premier ménage ». Coût : environ 25 à 40 $ chez Vistaprint ou Staples.
 - [ ] **Les 2 premiers clients.** Quand quelqu'un hésite, proposez le premier ménage avec les
-  20 % de rabais, et faites un travail parfait.
+  15 % de rabais, et faites un travail parfait.
 - [ ] **1 vidéo sans visage (20 min)** : 15 secondes d'avant/après d'une cuisine ou d'une salle
   de bain, avec musique et texte. À publier sur Facebook, Instagram et TikTok.
 

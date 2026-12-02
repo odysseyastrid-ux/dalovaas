@@ -129,7 +129,7 @@ async function buildContext(sb: any) {
     "PARTNER AGENCIES:", ...((partners.data ?? []) as any[]).map((p) => `${p.name}: $${(p.hourly_rate_cents / 100).toFixed(2)}/h, deposit ${p.deposit_percent}% before the job, balance due ${p.payment_terms_days} days after${p.active === false ? " (inactive)" : ""}`),
     "",
     `GROWTH CHECKLIST done keys: ${growthDone.join(", ") || "none"} (other keys: signup-taskrabbit, signup-homestars, signup-bark, group-rockland, group-rockland-info, profile-text, fb-post).`,
-    `INTERNAL RATES (never published on the site): ${svc.join("; ") || "-"}; 3-hour minimum; owner's floor $39.50/h; recurring plans ~10% off; first cleaning 20% off (one per household).`,
+    `INTERNAL RATES (never published on the site): ${svc.join("; ") || "-"}; 3-hour minimum; owner's floor $39.50/h; recurring plans ~10% off; first cleaning 15% off (one per household).`,
     `GIFT CARDS: ${giftRows.length} cards, ${giftRows.filter((g) => g.status === "active").length} active, sold online ${money(giftRows.filter((g) => g.source === "online").reduce((s, g) => s + (g.initial_cents || 0), 0))}; new gift-card requests: ${giftReq.count ?? 0}.`,
     `TEAM: ${((staff.data ?? []) as any[]).filter((e) => e.active !== false).map((e) => first(e.name)).join(", ") || "owner only"}; new job applicants: ${jobs.count ?? 0}.`,
     `LEADS (consented, subscribed): ${leads.count ?? 0}. WEBSITE VISITS (30 days): ${views.count ?? 0}.`,
@@ -153,7 +153,7 @@ Reply in ${lang === "fr" ? "French (Canadian, plain and warm; address the owner 
 THE BUSINESS (public site magicstickclean.ca)
 - Owner-operated residential & commercial cleaning in Clarence-Rockland, Ottawa (incl. Orléans) and Gatineau only. Phone/text (343) 843-7761, magicstickclean@gmail.com. Bilingual EN/FR.
 - Site funnel: free quote form (quote.html) → the owner sends a personalized price with a pay link (pay.html, Interac e-Transfer or card) → cleaning. Standard cleaning can also be booked and paid directly (book.html). Gift cards are sold online (gift-cards.html). Careers page for applicants. Location pages for Ottawa, Gatineau, Clarence-Rockland.
-- Promises: free personalized quote, same-day reply, clear price before booking, supplies included, free re-clean guarantee, local & bilingual. No prices are ever published on the site. First cleaning 20% off (one per household).
+- Promises: free personalized quote, same-day reply, clear price before booking, supplies included, free re-clean guarantee, local & bilingual. No prices are ever published on the site. First cleaning 15% off (one per household).
 - Partner agencies pay a deposit (50% by default) BEFORE the job; invoice after, from actual hours (3-hour minimum).
 - The contest is cancelled: never mention or relaunch it. Never promise "the same cleaner every visit".
 

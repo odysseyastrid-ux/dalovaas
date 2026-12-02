@@ -1,5 +1,5 @@
 // Area picker popup (quote.html and book.html): "Which area are you in?",
-// then "Good news, we clean {zone}" with the first-cleaning offer (20% off,
+// then "Good news, we clean {zone}" with the first-cleaning offer (15% off,
 // owner's offer of Nov 4, 2026, applied by the server / the owner's quote).
 // Step 3 asks for a name + email or phone (lead capture for offers, saved by
 // submit-form "lead" ONLY if the consent box is ticked: CASL). The chosen area

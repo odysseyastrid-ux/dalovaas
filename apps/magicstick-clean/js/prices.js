@@ -15,7 +15,7 @@
       el.textContent = fmt(Math.round(once * (1 - (OFF[el.dataset.price] || 0))));
     });
     document.querySelectorAll('[data-first-full]').forEach((el) => { el.textContent = fmt(once * 3); });
-    document.querySelectorAll('[data-first-price]').forEach((el) => { el.textContent = fmt(Math.round(once * 3 * 0.8)); });
+    document.querySelectorAll('[data-first-price]').forEach((el) => { el.textContent = fmt(Math.round(once * 3 * 0.85)); });
     document.querySelectorAll('[data-svc]').forEach((el) => {
       const c = el.dataset.svc === 'standard' ? once : per[el.dataset.svc];
       el.textContent = c ? fmt(c) : '—';

@@ -290,7 +290,7 @@ Deno.test("lead (area popup): saved only with consent, email or phone, owner tol
   assert.equal(row.source, "popup");
   assert.ok(row.consent_at);
   assert.ok(emails.some((e) => /Nouveau prospect/.test(e.subject)));
-  assert.ok(emails.some((e) => e.to === "lea@example.com" && /20 %/.test(e.subject)));
+  assert.ok(emails.some((e) => e.to === "lea@example.com" && /15 %/.test(e.subject)));
   const phoneOnly = await call(submitForm, { form: "lead", lang: "en", name: "Sam", phone: "343 555 0000", consent: true });
   assert.equal(phoneOnly.status, 200);
   assert.equal(state.table("newsletter_subscribers")[1].email, null);

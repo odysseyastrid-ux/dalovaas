@@ -38,9 +38,9 @@ const OWNER_EMAIL = Deno.env.get("OWNER_EMAIL") ?? "magicstickclean@gmail.com";
 const FROM_EMAIL = Deno.env.get("OWNER_NOTIFY_FROM") ?? "noreply@magicstickclean.ca";
 const SITE = "https://magicstickclean.ca";
 export const MIN_RATE_CENTS = 3950;
-// First cleaning: 20% off (owner's offer, Nov 4, 2026), once per client (phone or email
+// First cleaning: 15% off (owner's offer, Nov 4, 2026), once per client (phone or email
 // that never paid a quote before).
-export const FIRST_CLEAN_DISCOUNT = 0.2;
+export const FIRST_CLEAN_DISCOUNT = 0.15;
 const PAY_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 export const TIME_WINDOWS = ["Morning (8am–11am)", "Midday (11am–2pm)", "Afternoon (2pm–5pm)"];
 const ZONES = ["Rockland-Orléans", "Ottawa-Gatineau", "Other"];
@@ -204,7 +204,7 @@ async function bookStandard(req: Request, body: Record<string, unknown>): Promis
   const fullAmount = Math.round(rate * hours);
   const amount = returning ? fullAmount : Math.round(fullAmount * (1 - FIRST_CLEAN_DISCOUNT));
   const hoursTxt = String(hours).replace(".", lang === "fr" ? "," : ".");
-  const promo = returning ? "" : (lang === "fr" ? ` Rabais premier ménage −20 % inclus (prix régulier ${cad(fullAmount, "fr")}).` : ` First-cleaning 20% off included (regular price ${cad(fullAmount, "en")}).`);
+  const promo = returning ? "" : (lang === "fr" ? ` Rabais premier ménage −15 % inclus (prix régulier ${cad(fullAmount, "fr")}).` : ` First-cleaning 15% off included (regular price ${cad(fullAmount, "en")}).`);
   const note = (lang === "fr" ? `Ménage standard de ${hoursTxt} h, le ${date} (${time}).` : `Standard cleaning, ${hoursTxt} h, on ${date} (${time}).`) + promo;
   let code = "";
   let row: { id: string } | null = null;
@@ -222,7 +222,7 @@ async function bookStandard(req: Request, body: Record<string, unknown>): Promis
   if (!row) return json({ error: "unavailable" }, 503);
   await sendEmail(OWNER_EMAIL, `Réservation en ligne : ménage standard (${name})`, [
     `${name} a réservé un ménage standard en ligne.`, "",
-    `Date souhaitée : ${date} (${time})`, `Fréquence : ${({ "One-time": "une fois", Weekly: "chaque semaine", Biweekly: "aux deux semaines", Monthly: "chaque mois" } as Record<string, string>)[frequency]}`, `Durée : ${hoursTxt} h`, `Prix : ${cad(amount, "fr")}${returning ? "" : ` (−20 % premier ménage, prix régulier ${cad(fullAmount, "fr")})`}`,
+    `Date souhaitée : ${date} (${time})`, `Fréquence : ${({ "One-time": "une fois", Weekly: "chaque semaine", Biweekly: "aux deux semaines", Monthly: "chaque mois" } as Record<string, string>)[frequency]}`, `Durée : ${hoursTxt} h`, `Prix : ${cad(amount, "fr")}${returning ? "" : ` (−15 % premier ménage, prix régulier ${cad(fullAmount, "fr")})`}`,
     `Téléphone : ${phone || "Non précisé"}`, `Courriel : ${email || "Non précisé"}`,
     `Adresse : ${address}`, `Zone : ${zone}`, `Langue du client : ${lang === "fr" ? "français" : "anglais"}`, "",
     "Message :", message || "(aucun)", "",

@@ -579,11 +579,11 @@
   }
 
   // ---------- First-cleaning offer bar (owner's offer, Nov 4, 2026) ----------
-  // A slim, dismissible bar above the header: 20% off the first cleaning.
+  // A slim, dismissible bar above the header: 15% off the first cleaning.
   // Not shown on the dashboard, the payment page or the closed contest page.
   // What the bar says comes from the owner's dashboard (site_settings, read
   // with the public key, cached 10 min per tab): a notice such as a holiday
-  // closure wins over the 20% promo; empty texts fall back to the defaults.
+  // closure wins over the 15% promo; empty texts fall back to the defaults.
   // If the settings can't be read, the default promo shows (never blocks).
   async function loadSiteSettings() {
     const cfg = window.MAGICSTICK_CONFIG || {};

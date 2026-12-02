@@ -22,3 +22,6 @@
 - Did: prices.html + js/prices.js (rate read live from services id=standard, discounts 12.5/10/5%), footer link on 15 pages, sitemap, keys prices.*.
 - Decisions: owner explicitly overrode "no prices on the site". UrbanMop's booking form was down (maintenance) so only their public price list was copied: $47 weekly / $50 biweekly / $52 monthly / $55 one-time, 3 h minimum.
 - Open: weekly/biweekly/monthly rates fall below the owner's $39.50/h floor (base is 39.50). Fix = raise Standard rate in the dashboard.
+
+## [2026-12-02] Dashboard full width on PC
+- Did: removed the 1440px caps (admin.html line ~54 inline style, .dash-shell in css/admin-dashboard.css); KPI grid auto-fit on wide screens (admin-widgets.css).

@@ -467,3 +467,6 @@
 .doc-body h2,.doc-body h3,.doc-body h4{font-family:inherit;letter-spacing:-.01em;line-height:1.3;}
 .doc-table table{min-width:620px;}
 .doc-table th,.doc-table td{overflow-wrap:normal;word-break:normal;}
+
+/* Wide screens: KPI cards share the full row (no lonely last card) */
+@media (min-width:1181px){.dash-kpi-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}}

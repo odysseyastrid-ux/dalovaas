@@ -6,7 +6,7 @@
 
 .dash-shell{
   display:flex;align-items:flex-start;gap:0;
-  max-width:1440px;margin:0 auto;padding:0 20px 60px;
+  max-width:none;width:100%;margin:0;padding:0 clamp(16px,2vw,40px) 60px;
 }
 
 /* ---------- SIDEBAR ---------- */

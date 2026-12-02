@@ -29,3 +29,6 @@
 ## [2026-12-02] Pricing policy by booking type (prices.html)
 - Did: table of rates per booking type (live from services table via js/prices.js data-svc), recurring/one-time/cancellation (48 h, 50% fee)/guarantee (24 h re-clean, 72 h damage)/good-to-know, adapted from UrbanMop terms. Keys pp.*.
 - Note: cancellation fee, 24/72 h windows copied from UrbanMop at the owner's request; owner has not set her own numbers.
+
+## [2026-12-02] Discount rule: no stacking
+- Rule: first standard clean = 20% off the one-time rate (existing, quote-pay/book); from visit 2 the recurring rate (12.5/10/5%) applies; never both. Written on prices.html (pp.firstTitle/Text/Ex, live example from the services rate).

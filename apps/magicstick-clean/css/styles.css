@@ -2698,3 +2698,4 @@ body{ transition:background-color .35s ease, color .35s ease; }
 .pp-table table{border-collapse:collapse;width:100%;font-size:15px;}
 .pp-table th,.pp-table td{border:1px solid rgba(127,127,127,.3);padding:9px 11px;text-align:left;vertical-align:top;}
 .pp-table th{background:rgba(127,127,127,.1);}
+.pp-example b{font-size:20px;color:#1B7A4B;margin-left:6px;}

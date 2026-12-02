@@ -2708,3 +2708,23 @@ body{ transition:background-color .35s ease, color .35s ease; }
 .book-option-name{flex:1;font-weight:600;}
 .book-option-price{font-weight:800;white-space:nowrap;}
 .book-option-qty{width:64px;padding:6px 8px;border:1px solid #cfc9bd;border-radius:8px;font:inherit;}
+
+/* Quote page, simpler (Dec 2, 2026): one centered column, readable summary in any theme */
+.quote-layout{max-width:600px!important;display:block!important}
+.quote-summary{background:#f1faf5!important;color:#1f2937!important;border-color:#cfe9db!important}
+.quote-summary-title{color:#111827!important}
+.quote-summary li,.quote-summary li *{color:#1f2937!important}
+.quote-summary-price{color:#1B7A4B!important}
+[data-theme="dark"] .quote-summary{background:#12261c!important;color:#e5f3ea!important;border-color:#24523a!important}
+[data-theme="dark"] .quote-summary-title,[data-theme="dark"] .quote-summary li,[data-theme="dark"] .quote-summary li *{color:#e5f3ea!important}
+[data-theme="dark"] .quote-summary-price{color:#7fe0ab!important}
+
+/* Home hero, cleaner (Dec 2, 2026): violet swoosh ticks, stronger readability, fewer items */
+.hero-photo .hero-photo-scrim{background:linear-gradient(90deg,rgba(18,12,45,.78) 0%,rgba(18,12,45,.55) 48%,rgba(18,12,45,.15) 100%)!important;}
+.hero-photo .lede,.hero-checks{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 2px rgba(0,0,0,.5);}
+.hero-photo .lede{font-size:clamp(24px,2.5vw,30px);}
+.hero-checks{margin:20px 0 0;gap:12px;font-size:clamp(22px,2.2vw,28px);}
+.hero-checks li::before{width:34px;height:17px;background:linear-gradient(135deg,#c4a8ff,#8b5cf6 60%,#6d3df0)!important;
+  filter:drop-shadow(0 0 1.2px #fff) drop-shadow(0 0 1.2px #fff) drop-shadow(0 2px 6px rgba(0,0,0,.45))!important;}
+.hero-badges{margin:24px 0 30px!important;}
+.hero-badge{font-size:clamp(19px,1.9vw,23px);background:rgba(20,16,50,.65)!important;}

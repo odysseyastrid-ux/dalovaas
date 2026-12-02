@@ -45,3 +45,4 @@
 
 ## 2 déc 2026 — rabais 15 % partout
 - submit-form (v14) et owner-agent (v2) publiés : les courriels de prospects et Bulle disent 15 %. Plus rien en attente.
+- Accueil et devis allégés : ticks violets style Nike, scrim plus foncé, retrait du badge Canada et de « Prefer to talk » ; quote.html sans avis ni cartes latérales (3 pastilles), résumé lisible en thème clair/sombre.

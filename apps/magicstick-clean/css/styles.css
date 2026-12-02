@@ -2790,3 +2790,12 @@ body{ transition:background-color .35s ease, color .35s ease; }
 .express-points li::before{background:linear-gradient(135deg,#b794ff,#7c3aed)}
 [data-theme="dark"] .express-kicker{color:#c4a8ff}
 [data-theme="dark"] .express-points li{color:#f3f4f6}
+
+/* Readability: text on dark cards stays light */
+.price-card-main,.price-card-main p,.price-card-main li,.price-card-main span,.price-card-main small{color:#fff}
+.price-card-main h2{color:#ffb3d1}
+
+/* Quote page: white texts on the light-violet shader stay readable (Dec 2, 2026) */
+.contact-band-wide .contact-band-lede,.contact-band-wide > .wrap > p:not(.quote-signedin){color:#fff!important;text-shadow:0 2px 12px rgba(35,10,85,.85),0 0 3px rgba(35,10,85,.6)!important;font-weight:600}
+.contact-band-wide h1{text-shadow:0 2px 16px rgba(35,10,85,.85),0 0 3px rgba(35,10,85,.55)!important}
+.contact-band-wide .contactline,.contact-band-wide .contactline a{color:#fff!important;text-shadow:0 2px 10px rgba(35,10,85,.9)!important}

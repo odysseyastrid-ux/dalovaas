@@ -21,7 +21,19 @@
   });
 
   const svc = $('xService');
-  const rate = () => Number(svc.options[svc.selectedIndex].dataset.rate) || 55;
+  // Hourly rates come from the dashboard (services rows express-standard / express-deep).
+  const rates = { 'express-standard': 55, 'express-deep': 65 };
+  const rate = () => rates[svc.options[svc.selectedIndex].dataset.tier] || 55;
+  if (cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY) {
+    fetch(`${cfg.SUPABASE_URL}/rest/v1/services?id=in.(express-standard,express-deep)&active=eq.true&select=id,base_price_cents,duration_minutes`, { headers: { apikey: cfg.SUPABASE_ANON_KEY } })
+      .then((r) => r.json()).then((rows) => {
+        (Array.isArray(rows) ? rows : []).forEach((x) => {
+          const h = Math.round(x.base_price_cents / ((x.duration_minutes || 180) / 60)) / 100;
+          if (rates[x.id] !== undefined && h > 0) rates[x.id] = h;
+        });
+        showRate();
+      }).catch(() => {});
+  }
   function showRate() {
     const r = rate();
     $('xRate').textContent = t('express.rateLine').replace('{rate}', '$' + r).replace('{total}', '$' + (r * 3));

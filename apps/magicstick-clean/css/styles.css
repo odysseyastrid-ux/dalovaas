@@ -2690,3 +2690,11 @@ body{ transition:background-color .35s ease, color .35s ease; }
 .price-num small{font-size:14px;font-weight:600;opacity:.75;}
 .price-card ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px;}
 .price-fine{margin:18px 0 0;font-size:14px;opacity:.8;max-width:70ch;}
+
+.pp-table table{min-width:640px;}
+.pp-table td small{opacity:.7;}
+.page-body h3{margin:22px 0 6px;}
+.pp-table{overflow-x:auto;max-width:100%;margin:0 0 20px;}
+.pp-table table{border-collapse:collapse;width:100%;font-size:15px;}
+.pp-table th,.pp-table td{border:1px solid rgba(127,127,127,.3);padding:9px 11px;text-align:left;vertical-align:top;}
+.pp-table th{background:rgba(127,127,127,.1);}

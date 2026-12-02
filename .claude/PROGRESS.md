@@ -25,3 +25,7 @@
 
 ## [2026-12-02] Dashboard full width on PC
 - Did: removed the 1440px caps (admin.html line ~54 inline style, .dash-shell in css/admin-dashboard.css); KPI grid auto-fit on wide screens (admin-widgets.css).
+
+## [2026-12-02] Pricing policy by booking type (prices.html)
+- Did: table of rates per booking type (live from services table via js/prices.js data-svc), recurring/one-time/cancellation (48 h, 50% fee)/guarantee (24 h re-clean, 72 h damage)/good-to-know, adapted from UrbanMop terms. Keys pp.*.
+- Note: cancellation fee, 24/72 h windows copied from UrbanMop at the owner's request; owner has not set her own numbers.

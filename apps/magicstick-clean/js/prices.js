@@ -8,17 +8,26 @@
   const OFF = { weekly: 0.125, biweekly: 0.10, monthly: 0.05, once: 0 };
   const lang = () => (window.MagicstickI18N ? window.MagicstickI18N.getLang() : 'en');
   let once = FALLBACK;
+  const per = {}; // service id -> cents per hour
   function fmt(c) { const v = (c / 100).toFixed(2); return lang() === 'fr' ? v.replace('.', ',') + ' $' : '$' + v; }
   function paint() {
     document.querySelectorAll('[data-price]').forEach((el) => {
       el.textContent = fmt(Math.round(once * (1 - (OFF[el.dataset.price] || 0))));
     });
+    document.querySelectorAll('[data-svc]').forEach((el) => {
+      const c = el.dataset.svc === 'standard' ? once : per[el.dataset.svc];
+      el.textContent = c ? fmt(c) : '—';
+    });
   }
   paint();
   document.addEventListener('magicstick:langchange', paint);
   if (!url || !key) return;
-  fetch(`${url}/rest/v1/services?id=eq.standard&select=base_price_cents,duration_minutes`, { headers: { apikey: key, Authorization: `Bearer ${key}` } })
+  fetch(`${url}/rest/v1/services?active=eq.true&select=id,base_price_cents,duration_minutes`, { headers: { apikey: key, Authorization: `Bearer ${key}` } })
     .then((r) => (r.ok ? r.json() : []))
-    .then((rows) => { const sv = rows && rows[0]; if (sv && sv.base_price_cents) { once = Math.round(sv.base_price_cents / ((sv.duration_minutes || 180) / 60)); paint(); } })
+    .then((rows) => {
+      (rows || []).forEach((sv) => { if (sv.base_price_cents) per[sv.id] = Math.round(sv.base_price_cents / ((sv.duration_minutes || 180) / 60)); });
+      if (per.standard) once = per.standard;
+      paint();
+    })
     .catch(() => {});
 })();

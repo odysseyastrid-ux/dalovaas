@@ -17,3 +17,8 @@
 ## [2026-12-01] Quote form: extras + live summary (Urban Mop-style, price hidden)
 - Did: quote.html extras chips + #quoteSummary; js/quote.js adds "[Extras: …]" line to the message (no backend change) and a live summary IIFE at the end; CSS at end of css/styles.css; keys form.extra*/form.summary*.
 - Not verified: end-to-end submit (human-check blocks headless test); summary rendering verified.
+
+## [2026-12-02] Price list page (UrbanMop-style)
+- Did: prices.html + js/prices.js (rate read live from services id=standard, discounts 12.5/10/5%), footer link on 15 pages, sitemap, keys prices.*.
+- Decisions: owner explicitly overrode "no prices on the site". UrbanMop's booking form was down (maintenance) so only their public price list was copied: $47 weekly / $50 biweekly / $52 monthly / $55 one-time, 3 h minimum.
+- Open: weekly/biweekly/monthly rates fall below the owner's $39.50/h floor (base is 39.50). Fix = raise Standard rate in the dashboard.

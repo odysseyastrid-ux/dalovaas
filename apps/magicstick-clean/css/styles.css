@@ -2679,3 +2679,14 @@ body{ transition:background-color .35s ease, color .35s ease; }
 .loc-why-grid h2{margin:0;font-size:clamp(30px,4.6vw,46px);line-height:1.1;}
 .loc-why-text p{margin:0 0 16px;font-size:17px;line-height:1.65;color:#fff;opacity:.95;}
 @media (max-width:760px){.loc-why-grid{grid-template-columns:1fr;gap:14px;}}
+
+/* Price list page */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+.price-card{border:1.5px solid rgba(127,127,127,.3);border-radius:22px;padding:22px;background:#fff;}
+.price-card-main{background:#14123d;color:#fff;border-color:#14123d;}
+.price-card h2{margin:0 0 8px;font-size:24px;}
+.price-card-main h2{color:#ffb3d1;}
+.price-num{margin:0 0 12px;font-size:40px;font-weight:800;line-height:1;}
+.price-num small{font-size:14px;font-weight:600;opacity:.75;}
+.price-card ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px;}
+.price-fine{margin:18px 0 0;font-size:14px;opacity:.8;max-width:70ch;}

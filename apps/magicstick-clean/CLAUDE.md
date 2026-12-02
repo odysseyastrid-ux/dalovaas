@@ -39,7 +39,7 @@ business is, what the site does, and the current live state — so any assistant
 
 ## Services & pricing — INTERNAL ONLY (prices are not on the site)
 
-> **Owner's decision, Nov 4, 2026: no price is shown anywhere on the site** (pages, JSON-LD,
+> **UPDATE Dec 2, 2026: the owner asked to copy UrbanMop's price system, so `prices.html` now publishes hourly rates (one-time = Standard Cleaning rate from the `services` table, weekly −12.5%, biweekly −10%, monthly −5%, 3 h minimum). Editing the Standard rate in Settings → Services changes the page. The rest of this note is the older Nov 4 decision**: no price is shown anywhere on the site (pages, JSON-LD,
 > Louis the chatbot). Every client gets a personalized quote, then pays with a link
 > (`pay.html`). The table below is the owner's old internal reference; on Nov 4 the owner also
 > said the minimum should be **$39.50/h** to stay profitable. Never publish these numbers;

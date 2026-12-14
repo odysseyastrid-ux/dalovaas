@@ -456,6 +456,48 @@
     loadPartners();
   });
 
+  // Emails forwarded by the owner (function inbound-client): a draft reading, the owner confirms.
+  async function loadInbound() {
+    const card = document.getElementById('inboundCard');
+    const box = document.getElementById('inboundList');
+    if (!card || !box) return;
+    const { data, error } = await supabase.from('inbound_emails').select('id, from_email, subject, body_text, guess, created_at').eq('status', 'new').order('created_at', { ascending: false }).limit(20);
+    if (error || !data || !data.length) { card.hidden = true; return; }
+    card.hidden = false;
+    box.innerHTML = '';
+    data.forEach((m) => {
+      const g = m.guess || {};
+      const row = document.createElement('div');
+      row.className = 'inbound-row';
+      row.innerHTML = `<p><b>${esc(g.name || t('admin.inbound.noName'))}</b> · ${esc(g.origin || '')} · ${esc(g.phone || g.email || '')}</p>` +
+        `<p class="fine">${esc(m.subject || '')}${g.address ? ' · ' + esc(g.address) : ''}${g.amount ? ' · $' + esc(g.amount) : ''}</p>` +
+        `<details><summary class="fine">${esc(t('admin.inbound.read'))}</summary><pre class="inbound-body">${esc((m.body_text || '').slice(0, 3000))}</pre></details>`;
+      const actions = document.createElement('div');
+      actions.className = 'inbound-actions';
+      const make = document.createElement('button');
+      make.type = 'button'; make.className = 'btn-mini btn-mini-go'; make.textContent = t('admin.inbound.create');
+      make.addEventListener('click', async () => {
+        const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+        set('xcName', g.name); set('xcEmail', g.email); set('xcPhone', g.phone); set('xcAddress', g.address);
+        set('xcTotal', g.amount ? String(g.amount) : '');
+        const origin = document.getElementById('xcOrigin');
+        if (origin && [...origin.options].some((o) => o.value === g.origin)) origin.value = g.origin;
+        const svcSel = document.getElementById('xcService');
+        if (svcSel && [...svcSel.options].some((o) => o.value === g.service)) svcSel.value = g.service;
+        const form = document.getElementById('externalClientCard');
+        if (form) { form.open = true; form.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        await supabase.from('inbound_emails').update({ status: 'imported' }).eq('id', m.id);
+        loadInbound();
+      });
+      const skip = document.createElement('button');
+      skip.type = 'button'; skip.className = 'btn-mini'; skip.textContent = t('admin.inbound.dismiss');
+      skip.addEventListener('click', async () => { await supabase.from('inbound_emails').update({ status: 'dismissed' }).eq('id', m.id); loadInbound(); });
+      actions.append(make, skip);
+      row.appendChild(actions);
+      box.appendChild(row);
+    });
+  }
+
   // Client from outside the site (HomeStars, Facebook, phone...): a normal order with source 'external'.
   document.getElementById('externalClientForm')?.addEventListener('submit', async (ev) => {
     ev.preventDefault();
@@ -2153,7 +2195,7 @@
     let start = 'home';
     try { start = sessionStorage.getItem('magicstick_admin_section') || 'home'; } catch (_) { /* private mode */ }
     if (!document.getElementById(`dashSection-${start}`)) start = 'home';
-    await Promise.all([loadQuotes(), loadGiftCards(), loadGiftRequests(), loadLeads(), loadJobs(), loadSupplies(), loadSiteSettingsAdmin(), loadStaff(), loadVisits(), loadPartners(), loadProspects(), loadGrowth()]);
+    await Promise.all([loadQuotes(), loadGiftCards(), loadGiftRequests(), loadLeads(), loadJobs(), loadSupplies(), loadSiteSettingsAdmin(), loadStaff(), loadVisits(), loadPartners(), loadProspects(), loadGrowth(), loadInbound()]);
     openSection(start);
     renderHome(true);
     document.dispatchEvent(new Event('magicstick:dashready'));

@@ -470,3 +470,9 @@
 
 /* Wide screens: KPI cards share the full row (no lonely last card) */
 @media (min-width:1181px){.dash-kpi-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}}
+
+/* Forwarded client emails */
+.inbound-row{padding:12px 0;border-top:1px solid rgba(127,127,127,.25)}
+.inbound-row p{margin:0 0 4px}
+.inbound-body{white-space:pre-wrap;max-height:220px;overflow:auto;font-size:12.5px;background:rgba(127,127,127,.1);padding:10px;border-radius:10px}
+.inbound-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}

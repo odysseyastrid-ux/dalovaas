@@ -56,3 +56,5 @@
 - Prix en base (0042) : Standard 48,80 $/h, Grand ménage 58 $/h, Déménagement 62 $/h (3 h min., 15 % 1er ménage). Les rabais récurrents restent au-dessus du plancher 39,50 $.
 - Aucune TVH facturée (petit fournisseur) : textes « taxes en sus » remplacés par « aucune TVH, prix final » (prices, pp.intro, book, express).
 - Barre violette : ligne de Noël (1–24 déc.). Mon plan : 2 tâches (avis Google cliente Ottawa, seuil 30 000 $ TPS/TVH).
+- Clients hors site (migration 0043) : source `external` + `origin` + `lead_cost_cents`, carte « Nouveau client venu de l’extérieur » dans Commandes (admin.html/admin.js), mêmes courriels auto que les autres commandes. 2 nouveaux courriels (automations v6) : `pay_request` (1 h après « terminé » si impayé) et `rebook` (3 semaines après un ménage payé, ponctuel). Bulle (owner-agent v3) connaît tes situations réelles (retard, impayé, plainte, avis, pas de TVH).
+- RESTE : transfert automatique des courriels (HomeStars → site) = adresse de réception Resend + DNS (MX) à faire par la propriétaire ; fonction `inbound-client` à écrire ensuite.

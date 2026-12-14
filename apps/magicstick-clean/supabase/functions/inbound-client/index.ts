@@ -7,7 +7,8 @@
 // (parse.ts) and keep it in `inbound_emails`. Nothing becomes a client by
 // itself: the dashboard shows the draft and the owner clicks "Create the client".
 // Only emails sent from the owner's own addresses are kept (OWNER_FORWARD_FROM,
-// comma separated, default: the owner's email), so strangers cannot fill the box.
+// comma separated, default: the owner's email) or from the site's own domain
+// (only the owner's Resend account can send as @magicstickclean.ca), so strangers cannot fill the box.
 //
 // Secrets: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (auto), RESEND_API_KEY,
 //          RESEND_WEBHOOK_SECRET ("whsec_..." shown when the webhook is created in Resend),
@@ -49,7 +50,7 @@ Deno.serve(async (req) => {
   const id = String(event.data?.email_id ?? "");
   const from = String(event.data?.from ?? "").toLowerCase();
   if (!id) return json({ error: "bad_event" }, 400);
-  if (!ALLOWED_SENDERS.includes(from)) { console.error("inbound email from a sender that is not allowed"); return json({ ok: true, ignored: true }); }
+  if (!ALLOWED_SENDERS.includes(from) && !from.endsWith("@magicstickclean.ca")) { console.error("inbound email from a sender that is not allowed"); return json({ ok: true, ignored: true }); }
 
   let res: Response;
   try {

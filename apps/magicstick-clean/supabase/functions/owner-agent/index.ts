@@ -135,7 +135,7 @@ async function buildContext(sb: any) {
     `LEADS (consented, subscribed): ${leads.count ?? 0}. WEBSITE VISITS (30 days): ${views.count ?? 0}.`,
     `SUPPLIES LOW: ${low.join(", ") || "none"}.`,
     "AUTOMATIC EMAILS (sent by the system; owner can pause or add an intro):", ...autoLines,
-    ownerNotes.trim() ? `\nOWNER'S NOTES (authoritative):\n${ownerNotes.trim().slice(0, 3000)}` : "",
+    ownerNotes.trim() ? `\nOWNER'S NOTES (authoritative):\n${ownerNotes.trim().slice(0, 6000)}` : "",
   ].join("\n");
   return {
     text,

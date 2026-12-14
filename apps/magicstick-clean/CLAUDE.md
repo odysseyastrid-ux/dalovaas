@@ -266,6 +266,14 @@ globally; size-specific heading tracking, `text-wrap: balance`, body size in `re
 
 ---
 
+## Field notes from real jobs (Dec 2026, from the owner's Gemini chats)
+
+- **Times, 4-bedroom house:** regular 4 to 5 h; deep 7 to 9 h; usually a **team of 2**. A rough rule: ~25-40 min per room/zone. The dashboard calculator uses deep = 1.75 x regular (was 1.5).
+- **Deep cleaning includes** inside the oven, inside the fridge and baseboards (no extra charge). **Billed separately:** basement, ceilings and fans, interior windows, floor scratch/scuff detailing, walls, cabinets, laundry, pet premium (`service_addons` + quote-form extras). The owner prices quote-only extras herself.
+- **Guarantee wording she uses:** 100% satisfaction, free re-clean within 24 hours. Equipment she mentions: HEPA vacuum, microfiber mop system (no brand names on the site).
+- **Quote message shape she sends (EN, no emojis, signed "Louis"):** 1) time and price (rate x hours, 3 h minimum, $0 travel in Rockland, no HST), 2) what is included / extras, 3) team, equipment, guarantee, then one question (bathrooms? regular or deep?). Never claim a team size, insurance or certification she has not confirmed.
+- **Money rules:** no HST (small supplier), tips optional, HomeStars lead fee about $26 + tax, so push regulars.
+
 ## Contest "50 free cleanings to win" (tirage-50-2026) — CANCELLED (Nov 23, 2026)
 
 Closed early on Nov 3, 2026, then **cancelled by the owner on Nov 23, 2026**: no draw, the

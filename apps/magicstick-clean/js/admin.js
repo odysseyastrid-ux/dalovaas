@@ -1634,7 +1634,7 @@
   // Hours are only a suggestion from the home size / rooms; the owner adjusts.
   const MIN_RATE = 39.5;
   const EXTRA_SERVICES = [{ id: 'outdoor', name: 'Outdoor & seasonal (lawn / snow)', name_fr: 'Extérieur et saisonnier (pelouse / neige)', rate: 50 }];
-  const HOURS_FACTOR = { deep: 1.5, 'move-in-out': 1.5, 'post-construction': 1.75 };
+  const HOURS_FACTOR = { deep: 1.75, 'move-in-out': 1.5, 'post-construction': 1.75 };
   const SIZE_HOURS = { 'Under 1,000 sq ft': 3, '1,000–1,500 sq ft': 4, '1,500–2,000 sq ft': 5, '2,000–3,000 sq ft': 6, 'Over 3,000 sq ft': 8 };
   let calcServices = null;
   const calcEl = (id) => document.getElementById(id);

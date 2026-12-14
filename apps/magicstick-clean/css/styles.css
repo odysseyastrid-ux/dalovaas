@@ -2816,3 +2816,14 @@ body{ transition:background-color .35s ease, color .35s ease; }
 .mobile-menu a.nav-express{display:block;margin:6px 0;padding:14px 16px;border-radius:14px;color:#fff!important;font-size:18px;font-weight:800;background:linear-gradient(120deg,#ff7a18,#ff3d81 55%,#8b4de6);text-align:center}
 
 .promo-xmas{font-size:19px;font-style:italic;font-family:'Instrument Serif',Georgia,serif}
+
+/* Booking options, phone layout (Dec 14, 2026): tick on the left, name growing, price on the right, nothing cut off */
+.book-options{min-width:0}
+.book-option{box-sizing:border-box;max-width:100%;flex-wrap:wrap;text-align:left;justify-content:flex-start}
+.book-option input[type=checkbox]{flex:none;width:22px!important;height:22px;margin:0;padding:0}
+.book-option-name{flex:1 1 140px;min-width:0;text-align:left}
+.book-option-price{flex:none;margin-left:auto;text-align:right}
+.book-option-qty{flex:none}
+@media (max-width:520px){.book-option{padding:10px 12px;gap:8px}.book-option-price{font-size:15px}}
+.pay-card .field,.pay-card .book-options{min-width:0;max-width:100%}
+.book-option-name{flex-basis:100px}

@@ -63,3 +63,4 @@
 - Prix des extras comparés à la concurrence (0045) : four/frigo/plinthes 45 $, armoires 60 $, fenêtres 7 $, ventilateurs 15 $/pièce, sous-sol 60 $, éraflures 45 $, poils 25 $ ; visibles sur prices.html.
 - Réception des courriels transférés TESTÉE de bout en bout (14 déc.) : compte Resend « Magicstick clean » (domaine magicstickclean.ca), webhook email.received → inbound-client (v3), adresse leads@zileutro.resend.app (n'importe quel préfixe), secrets RESEND_WEBHOOK_SECRET + OWNER_FORWARD_FROM posés. Expéditeurs acceptés : OWNER_FORWARD_FROM ou @magicstickclean.ca.
 - Bulle : réponses propres (v6) — le bloc d'actions mal formé (« `` json », titre « Proposed action », --- ) est maintenant caché ; italique *texte* géré dans le panneau ; consigne de format renforcée dans le prompt.
+- Réservation sur téléphone : options (extras) alignées, prix à droite, plus rien de coupé (CSS book-option).

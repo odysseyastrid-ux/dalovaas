@@ -42,12 +42,26 @@ export function cleanActions(raw: unknown, ids: { quotes: Set<string>; prospects
   return out;
 }
 
-// The model writes its answer, then optionally one ```actions [...]``` block.
+// The model writes its answer, then optionally ONE actions block. Models are not always tidy:
+// the fence can be ```actions, ```json, `` json (two backticks) or missing, and a heading such as
+// "Proposed action" often comes before it. All of that is removed so the owner only reads the answer.
 export function splitReply(text: string): { reply: string; actions: unknown } {
-  const m = text.match(/```actions\s*([\s\S]*?)```/i);
-  if (!m) return { reply: text.trim(), actions: [] };
+  const parse = (raw: string): unknown => { try { return JSON.parse(raw); } catch { return []; } };
+  let reply = text;
   let actions: unknown = [];
-  try { actions = JSON.parse(m[1]); } catch { actions = []; }
-  return { reply: text.replace(m[0], "").trim(), actions };
+  const fenced = text.match(/`{2,3}[ \t]*(?:actions|json)?[ \t]*\n?\s*(\[[\s\S]*?\])\s*`{2,3}/i);
+  if (fenced) {
+    actions = parse(fenced[1]);
+    reply = text.replace(fenced[0], "");
+  } else {
+    const bare = text.match(/(?:^|\n)\s*(\[\s*\{[\s\S]*\}\s*\])\s*$/);
+    if (bare && Array.isArray(parse(bare[1])) && (parse(bare[1]) as unknown[]).length) {
+      actions = parse(bare[1]);
+      reply = text.replace(bare[1], "");
+    }
+  }
+  // Drop leftover lead-in lines ("---", "Proposed action - ...") at the end of the answer.
+  const lines = reply.trim().split("\n");
+  while (lines.length && /^\s*(|-{3,}|\**\s*(proposed action|action propos[ée]e?)[^\n]*|`+)\s*$/i.test(lines[lines.length - 1])) lines.pop();
+  return { reply: lines.join("\n").trim(), actions };
 }
-

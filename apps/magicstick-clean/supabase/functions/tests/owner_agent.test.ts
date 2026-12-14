@@ -26,3 +26,17 @@ Deno.test("owner-agent: only known actions with real ids survive", () => {
   assertEquals(out[0].sensitive, true);
   assertEquals(out[2].enabled, false);
 });
+
+Deno.test("splitReply: a messy block (two backticks, 'json', a heading) is hidden from the owner", () => {
+  const messy = 'Proposed price: $195.00.\n\nNo discount applies.\n\n---\n\n**Proposed action** – open the price window pre-filled.\n\n`` json\n[\n{"type":"send_price","quote_id":"q1","amount":195,"note":"Clean Express","label":"Send $195"}\n]\n``';
+  const r = splitReply(messy);
+  assertEquals(Array.isArray(r.actions) && (r.actions as unknown[]).length, 1);
+  assertEquals(/json|\[\s*\{|Proposed action|---/i.test(r.reply), false);
+  assertEquals(r.reply.includes("No discount applies."), true);
+});
+
+Deno.test("splitReply: a bare JSON array at the end is also an action block", () => {
+  const r = splitReply('Voici.\n\n[{"type":"open_section","section":"orders","label":"Ouvrir"}]');
+  assertEquals((r.actions as unknown[]).length, 1);
+  assertEquals(r.reply, "Voici.");
+});

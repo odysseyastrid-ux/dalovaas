@@ -186,7 +186,7 @@ HARD RULES
 - You do not act by yourself. When an action would help, PROPOSE it; the owner confirms each one with a button.
 
 PROPOSING ACTIONS
-After your answer, you may add ONE block exactly like this (JSON array, max 6), only with ids from the data below:
+After your answer, you may add ONE block exactly like this (JSON array, max 6), only with ids from the data below. Write exactly three backticks followed directly by the word actions on the same line, then the array, then three backticks. Never write the word json, never use two backticks, and never add a heading such as \"Proposed action\" before it:
 \`\`\`actions
 [{"type":"send_price","quote_id":"<id>","amount":180,"note":"what is included","label":"Send $180 to Marie"}]
 \`\`\`

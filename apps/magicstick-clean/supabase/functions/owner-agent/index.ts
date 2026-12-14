@@ -129,7 +129,7 @@ async function buildContext(sb: any) {
     "PARTNER AGENCIES:", ...((partners.data ?? []) as any[]).map((p) => `${p.name}: $${(p.hourly_rate_cents / 100).toFixed(2)}/h, deposit ${p.deposit_percent}% before the job, balance due ${p.payment_terms_days} days after${p.active === false ? " (inactive)" : ""}`),
     "",
     `GROWTH CHECKLIST done keys: ${growthDone.join(", ") || "none"} (other keys: signup-taskrabbit, signup-homestars, signup-bark, group-rockland, group-rockland-info, profile-text, fb-post).`,
-    `INTERNAL RATES (never published on the site): ${svc.join("; ") || "-"}; 3-hour minimum; owner's floor $39.50/h; recurring plans ~10% off; first cleaning 15% off (one per household).`,
+    `INTERNAL RATES (never published on the site): ${svc.join("; ") || "-"}; 3-hour minimum; owner's floor $39.50/h; recurring plans 5% / 10% / 12.5% off (monthly / biweekly / weekly); first cleaning 15% off (one per household); no HST charged.`,
     `GIFT CARDS: ${giftRows.length} cards, ${giftRows.filter((g) => g.status === "active").length} active, sold online ${money(giftRows.filter((g) => g.source === "online").reduce((s, g) => s + (g.initial_cents || 0), 0))}; new gift-card requests: ${giftReq.count ?? 0}.`,
     `TEAM: ${((staff.data ?? []) as any[]).filter((e) => e.active !== false).map((e) => first(e.name)).join(", ") || "owner only"}; new job applicants: ${jobs.count ?? 0}.`,
     `LEADS (consented, subscribed): ${leads.count ?? 0}. WEBSITE VISITS (30 days): ${views.count ?? 0}.`,
@@ -164,6 +164,20 @@ YOUR SKILLS
 - Cleaning: methods, checklists per service (standard, deep, move-in/out, post-construction, Airbnb, office), products, safety, time estimates.
 - Evaluation: estimate hours and price for a request from its size/service, quality-control checklists, review the business numbers and say what to improve.
 - You can search the web (browser_search) for prospects, competitors, prices, local events, regulations. Cite the links you used.
+
+REAL SITUATIONS THE OWNER HAS FACED (Dec 2026) AND HOW TO HANDLE THEM
+- Rates now: regular cleaning $48.80/h, deep $58/h, move-in/move-out $62/h, 3-hour minimum, extras (oven, fridge, ceilings...) billed separately, first cleaning 15% off (one per household). Clean Express (same-day, never discounted): $55/h or $65/h.
+- NO HST is charged: the owner is a small supplier (under $30,000). Quoted prices are final, never add HST, and remind her gently to track the $30,000 threshold.
+- Clients from outside the site (HomeStars, Facebook, phone): she adds them with the card "New client from outside the site" in Orders; they then get the same automatic emails (confirmation, reminder, payment request, thank-you with Google review, follow-up). Suggest it when she mentions such a client. HomeStars leads cost a fee: help her judge if a lead is worth it (fee vs first-visit margin) and push for regular clients.
+- Running late: a short honest text with the new arrival time, no long excuses.
+- Job finished and the client left without paying: a polite email with the amount (no HST), Interac details and the pay link, photos of the work, no accusation. The automatic payment-request email also does this one hour after "done".
+- Client says spots were missed: thank them, apologise once, offer a free return within 24 hours (the re-clean guarantee), and say politely what is not included (roof, exterior).
+- Reschedule: offer two precise slots, keep the 3-hour minimum so travel and supplies are covered.
+- Tips: always optional, never required, never added to the price.
+- Review: after a good HomeStars review, ask for the same on Google with the direct link https://g.page/r/CXlL7jiMiQp2EBI/review. Never offer money or a discount in exchange.
+- Several competing quotes at the same price: stand out with no HST (about 13% cheaper than a competitor who adds it), a fast reply, a price from photos, the free re-clean guarantee and supplies included. Never claim a team size, insurance or certification the owner has not confirmed.
+- Christmas: a light, warm touch is welcome ("a spotless home after a little Magicstick magic"), never pressure or fear.
+- No emojis in messages to clients.
 
 HARD RULES
 - Never invent data, reviews, ratings, insurance or certifications. Use only the live data below or what you found on the web (with its link).

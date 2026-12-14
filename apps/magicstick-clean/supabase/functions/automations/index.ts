@@ -15,6 +15,12 @@
 //   unpaid    price sent 3+ days ago, not paid (9 a.m.–8 p.m.), once
 //                                                -> client reminder with the pay link
 //   confirm   a date is set (or changed)           -> booking confirmation
+//   pay request  done 1+ hour ago, still unpaid (9 a.m.–8 p.m.), once
+//                                                -> client: amount (no HST), Interac / card link, tip optional
+//   rebook    one-time job paid, done 21 to 60 days ago, once
+//                                                -> client: "ready for another clean?"
+// Clients from outside the site (source 'external': HomeStars, Facebook, phone) are normal
+// orders, so they get all of the above too.
 //
 // Partner agencies (migration 0031) pay a deposit before the job and the
 // balance from the hours actually worked:
@@ -242,6 +248,51 @@ async function unpaid(rows: Q[]) {
   return n;
 }
 
+// Payment request after the job: amount, how to pay, tip never required.
+async function payRequests(rows: Q[]) {
+  let n = 0;
+  for (const q of rows) {
+    const to = clientEmail(q);
+    if (!to || !q.pay_code || !q.quoted_amount_cents) { await claim(q.id, "payment_request_at"); continue; }
+    if (!(await claim(q.id, "payment_request_at"))) continue;
+    const fr = q.lang !== "en";
+    const link = `${SITE}/pay.html?code=${q.pay_code}&lang=${fr ? "fr" : "en"}`;
+    const ok = await send(to, fr ? "Votre ménage est terminé : paiement — Magicstick Clean" : "Your cleaning is done: payment — Magicstick Clean",
+      fr ? `Merci ${first(q.name)} !` : `Thank you ${first(q.name)}!`,
+      fr
+        ? [`Votre ménage est terminé. Le total est de <strong>${esc(cad(q.quoted_amount_cents, true))}</strong>, sans TVH : c’est le prix final.`,
+          `Payez par virement Interac à <strong>magicstickclean@gmail.com</strong> avec le numéro de commande <strong>${esc(prettyCode(q.pay_code))}</strong>, ou par carte avec le bouton ci-dessous.`,
+          "Un pourboire est toujours apprécié, mais jamais obligatoire."]
+        : [`Your cleaning is done. The total is <strong>${esc(cad(q.quoted_amount_cents, false))}</strong>, no HST: it is the final price.`,
+          `Pay by Interac e-Transfer to <strong>magicstickclean@gmail.com</strong> with the order number <strong>${esc(prettyCode(q.pay_code))}</strong>, or by card with the button below.`,
+          "A tip is always appreciated, but never required."],
+      fr, { href: link, label: fr ? "Payer ma commande" : "Pay my order" });
+    if (ok) n++; else await release(q.id, "payment_request_at");
+  }
+  return n;
+}
+
+// Follow-up for one-time clients, 3 weeks after a paid cleaning. No discount is promised.
+async function rebooks(rows: Q[]) {
+  let n = 0;
+  for (const q of rows) {
+    const to = clientEmail(q);
+    if (!to) { await claim(q.id, "rebook_sent_at"); continue; }
+    if (!(await claim(q.id, "rebook_sent_at"))) continue;
+    const fr = q.lang !== "en";
+    const ok = await send(to, fr ? "On refait briller votre maison ? — Magicstick Clean" : "Ready for another clean? — Magicstick Clean",
+      fr ? `Bonjour ${first(q.name)} !` : `Hi ${first(q.name)}!`,
+      fr
+        ? ["Ça fait quelques semaines depuis votre dernier ménage avec nous. Voulez-vous le refaire ?",
+          "Avec des visites régulières, le tarif à l’heure baisse : −5 % chaque mois, −10 % aux deux semaines, −12,5 % chaque semaine. Aucune TVH, jamais."]
+        : ["It has been a few weeks since your last cleaning with us. Would you like to book another one?",
+          "With regular visits the hourly rate goes down: 5% off monthly, 10% off every two weeks, 12.5% off weekly. No HST, ever."],
+      fr, { href: `${SITE}/book.html`, label: fr ? "Réserver un ménage" : "Book a cleaning" });
+    if (ok) n++; else await release(q.id, "rebook_sent_at");
+  }
+  return n;
+}
+
 // Booking confirmation: sent when a date is set, and again if it changes.
 async function confirmations(rows: Q[]) {
   let n = 0;
@@ -447,12 +498,14 @@ export async function runAutomations(now = new Date()) {
   const in2days = (() => { const d = new Date(`${today}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + 2); return d.toISOString().slice(0, 10); })();
 
   const q = () => supabase.from("quote_requests").select(cols).neq("status", "declined").limit(50);
-  const [r1, r2, r3, r4, r5] = (await Promise.all([
+  const [r1, r2, r3, r4, r5, r6, r7] = (await Promise.all([
     q().not("paid_at", "is", null).is("receipt_sent_at", null).gte("paid_at", iso(14 * 864e5)),
     q().not("assigned_employee_id", "is", null).is("completed_at", null).or(`scheduled_date.is.null,scheduled_date.gte.${today}`),
     hour >= 9 ? q().eq("scheduled_date", tomorrow).is("reminder_sent_at", null).is("completed_at", null) : Promise.resolve({ data: [] }),
     daytime ? q().is("partner_id", null).not("completed_at", "is", null).is("thanks_sent_at", null).lte("completed_at", iso(2 * 36e5)).gte("completed_at", iso(7 * 864e5)) : Promise.resolve({ data: [] }),
     daytime ? q().is("partner_id", null).not("quoted_at", "is", null).is("paid_at", null).is("unpaid_reminder_at", null).lte("quoted_at", iso(3 * 864e5)).gte("quoted_at", iso(30 * 864e5)) : Promise.resolve({ data: [] }),
+    daytime ? q().is("partner_id", null).not("completed_at", "is", null).is("paid_at", null).is("payment_request_at", null).not("quoted_amount_cents", "is", null).lte("completed_at", iso(36e5)).gte("completed_at", iso(14 * 864e5)) : Promise.resolve({ data: [] }),
+    daytime ? q().is("partner_id", null).not("paid_at", "is", null).not("completed_at", "is", null).is("rebook_sent_at", null).eq("frequency", "One-time").lte("completed_at", iso(21 * 864e5)).gte("completed_at", iso(60 * 864e5)) : Promise.resolve({ data: [] }),
   ] as PromiseLike<{ data: unknown }>[])) as { data: Q[] | null }[];
   const none = Promise.resolve({ data: [] });
   const [c1, p1, p2, p3, p4, p5] = (await Promise.all([
@@ -473,6 +526,8 @@ export async function runAutomations(now = new Date()) {
     reminders: await run("reminders", () => reminders((r3.data ?? []) as Q[], staff)),
     thanks: await run("thanks", () => thanks(r4.data ?? [])),
     unpaid: await run("unpaid", () => unpaid(r5.data ?? [])),
+    pay_request: await run("pay_request", () => payRequests(r6.data ?? [])),
+    rebook: await run("rebook", () => rebooks(r7.data ?? [])),
     confirmations: await run("confirmations", () => confirmations((c1.data ?? []).filter((x) => x.confirmation_date !== x.scheduled_date))),
     deposit_receipts: await run("deposit_receipts", () => depositReceipts(p1.data ?? [])),
     deposit_reminders: await run("deposit_reminders", () => depositReminders(p2.data ?? [])),

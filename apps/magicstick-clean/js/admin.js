@@ -374,6 +374,8 @@
       [q.reminder_sent_at && q.scheduled_date, 'admin.auto.reminder'],
       [q.unpaid_reminder_at && !q.paid_at && q.quoted_at, 'admin.auto.unpaid'],
       [q.thanks_sent_at && q.completed_at, 'admin.auto.thanks'],
+      [q.payment_request_at && !q.paid_at, 'admin.auto.payRequest'],
+      [q.rebook_sent_at, 'admin.auto.rebook'],
       [q.confirmation_date && q.confirmation_date === q.scheduled_date, 'admin.auto.confirm'],
       [q.deposit_reminder_at && !q.deposit_paid_at, 'admin.auto.depositReminder'],
       [q.deposit_receipt_at && q.deposit_paid_at, 'admin.auto.depositReceipt'],
@@ -452,6 +454,36 @@
     if (error) { alert(t('admin.orders.saveError')); return; }
     ev.target.reset();
     loadPartners();
+  });
+
+  // Client from outside the site (HomeStars, Facebook, phone...): a normal order with source 'external'.
+  document.getElementById('externalClientForm')?.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const val = (id) => document.getElementById(id).value.trim();
+    const money = (v) => { const n = Number(String(v).replace(',', '.').replace(/[^0-9.]/g, '')); return Number.isFinite(n) ? Math.round(n * 100) : 0; };
+    const email = val('xcEmail').toLowerCase();
+    const phone = val('xcPhone');
+    const total = money(val('xcTotal'));
+    if (!val('xcName') || (!email && !phone) || total <= 0) { alert(t('admin.ext.invalid')); return; }
+    const date = val('xcDate');
+    const lead = money(val('xcLead'));
+    const row = {
+      name: val('xcName'), contact: email || phone, email: email || null, phone: phone || null,
+      address: val('xcAddress') || null, service: document.getElementById('xcService').value, frequency: 'One-time',
+      message: val('xcNotes') || null, source: 'external', origin: document.getElementById('xcOrigin').value,
+      lead_cost_cents: lead > 0 ? lead : null, lang: document.getElementById('xcLang').value === 'fr' ? 'fr' : 'en',
+      status: date ? 'booked' : 'new', quoted_amount_cents: total, quoted_at: new Date().toISOString(),
+    };
+    if (date) Object.assign(row, { preferred_date: date, scheduled_date: date, scheduled_window: document.getElementById('xcWindow').value });
+    let error = null;
+    for (let i = 0; i < 3; i++) {
+      ({ error } = await supabase.from('quote_requests').insert({ ...row, pay_code: newPayCode() }));
+      if (!error || error.code !== '23505') break;
+    }
+    if (error) { alert(t('admin.orders.saveError')); return; }
+    ev.target.reset();
+    await loadQuotes();
+    pingAutomations();
   });
 
   // New partner job: estimate = rate x estimated hours; deposit = % of it.

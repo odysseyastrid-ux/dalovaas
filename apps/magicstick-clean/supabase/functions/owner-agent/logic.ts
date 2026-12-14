@@ -1,7 +1,7 @@
 // Pure helpers for owner-agent ("Bulle"): which actions the dashboard accepts and
 // how the model's answer is split. Kept apart so tests can import them.
 export const AUTOMATION_KINDS = ["receipts", "job_sheets", "reminders", "thanks", "unpaid", "confirmations",
-  "deposit_receipts", "deposit_reminders", "owner_deposit_alerts", "invoices", "balance_reminders", "prospects"];
+  "deposit_receipts", "deposit_reminders", "owner_deposit_alerts", "invoices", "balance_reminders", "prospects", "pay_request", "rebook"];
 export const SECTIONS = ["home", "orders", "clients", "growth", "gifts", "team", "settings", "care", "assistant"];
 const WINDOWS = ["Morning (8am–11am)", "Midday (11am–2pm)", "Afternoon (2pm–5pm)"];
 const PROSPECT_STATUSES = ["todo", "contacted", "interested", "client", "not_interested", "do_not_contact"];

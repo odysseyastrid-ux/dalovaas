@@ -407,6 +407,45 @@
           </section>
 
           <section class="dash-section" id="dashSection-orders">
+            <details class="dash-card partner-job" id="externalClientCard">
+              <summary><h3 data-i18n="admin.ext.title">New client from outside the site</h3></summary>
+              <p class="dash-card-sub" data-i18n="admin.ext.sub">HomeStars, Facebook, phone, word of mouth: add them here and they get the same automatic emails (confirmation, reminder, payment request, thank-you with Google review, follow-up).</p>
+              <form id="externalClientForm" class="care-form partner-job-form">
+                <input type="text" id="xcName" maxlength="120" required data-i18n-placeholder="admin.ext.name" placeholder="Client name">
+                <input type="email" id="xcEmail" maxlength="200" data-i18n-placeholder="admin.ext.email" placeholder="Email (for the automatic emails)">
+                <input type="tel" id="xcPhone" maxlength="40" data-i18n-placeholder="admin.ext.phone" placeholder="Phone">
+                <select id="xcOrigin" aria-label="Origin">
+                  <option value="HomeStars">HomeStars</option>
+                  <option value="Facebook">Facebook</option>
+                  <option value="Kijiji">Kijiji</option>
+                  <option value="Phone / word of mouth" data-i18n="admin.ext.originPhone">Phone / word of mouth</option>
+                  <option value="Other" data-i18n="admin.ext.originOther">Other</option>
+                </select>
+                <input type="text" id="xcAddress" maxlength="300" data-i18n-placeholder="admin.partners.jobAddress" placeholder="Address of the home">
+                <select id="xcService" aria-label="Service">
+                  <option value="Standard Cleaning" data-i18n="form.service.standard">Residential Cleaning (standard)</option>
+                  <option value="Deep Cleaning" data-i18n="form.service.deep">Deep Cleaning</option>
+                  <option value="Move-In / Move-Out Cleaning" data-i18n="form.service.moveInOut">Move-In / Move-Out Cleaning</option>
+                  <option value="Airbnb / Rental Turnover" data-i18n="form.service.airbnb">Airbnb / Rental Turnover</option>
+                  <option value="Commercial / Office Cleaning" data-i18n="form.service.office">Commercial / Office Cleaning</option>
+                </select>
+                <input type="text" inputmode="decimal" id="xcTotal" required data-i18n-placeholder="admin.ext.total" placeholder="Agreed total in $ (no HST)">
+                <input type="date" id="xcDate" aria-label="Date">
+                <select id="xcWindow" aria-label="Time">
+                  <option value="Morning (8am–11am)" data-i18n="admin.window.morning">Morning (8–11 am)</option>
+                  <option value="Midday (11am–2pm)" data-i18n="admin.window.midday">Midday (11 am–2 pm)</option>
+                  <option value="Afternoon (2pm–5pm)" data-i18n="admin.window.afternoon">Afternoon (2–5 pm)</option>
+                </select>
+                <input type="text" inputmode="decimal" id="xcLead" data-i18n-placeholder="admin.ext.lead" placeholder="Lead fee paid, e.g. 25.90 (optional)">
+                <select id="xcLang" aria-label="Language">
+                  <option value="en">English</option>
+                  <option value="fr">Français</option>
+                </select>
+                <input type="text" id="xcNotes" maxlength="2000" data-i18n-placeholder="admin.partners.jobNotes" placeholder="Notes (parking, access, pets…)">
+                <p class="fine" data-i18n="admin.ext.fine">Without an email, no automatic email can go out. With a date, the confirmation leaves right away.</p>
+                <button type="submit" class="btn-mini btn-mini-go" data-i18n="admin.ext.create">Add this client</button>
+              </form>
+            </details>
             <details class="dash-card partner-job" id="partnerJobCard" hidden>
               <summary><h3 data-i18n="admin.partners.jobTitle">New partner order</h3></summary>
               <p class="dash-card-sub" data-i18n="admin.partners.jobSub">For an agency job: the confirmation with the deposit to pay before the cleaning leaves automatically by email.</p>

@@ -39,6 +39,7 @@ business is, what the site does, and the current live state — so any assistant
 
 ## Services & pricing — INTERNAL ONLY (prices are not on the site)
 
+> **UPDATE Dec 14, 2026 (owner's real rates after her first jobs): Standard $48.80/h, Deep $58/h, Move-in/out $62/h, 3 h minimum, first cleaning 15% off; extras billed separately (service_addons). NO HST is charged (small-supplier exemption, under $30,000): every price shown is final; never write "taxes extra". Clean Express (express.html): $55/h or $65/h (rows express-standard / express-deep), never discounted. The old table below is outdated.**
 > **UPDATE Dec 2, 2026: the owner asked to copy UrbanMop's price system, so `prices.html` now publishes hourly rates (one-time = Standard Cleaning rate from the `services` table, weekly −12.5%, biweekly −10%, monthly −5%, 3 h minimum). Editing the Standard rate in Settings → Services changes the page. The rest of this note is the older Nov 4 decision**: no price is shown anywhere on the site (pages, JSON-LD,
 > Louis the chatbot). Every client gets a personalized quote, then pays with a link
 > (`pay.html`). The table below is the owner's old internal reference; on Nov 4 the owner also

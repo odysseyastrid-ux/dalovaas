@@ -2814,3 +2814,5 @@ body{ transition:background-color .35s ease, color .35s ease; }
 @media (prefers-reduced-motion:reduce){.navlinks .nav-express-btn,.nx-bolt,.navlinks .nav-express-btn::after{animation:none}}
 /* Mobile menu: Express as a big highlighted row */
 .mobile-menu a.nav-express{display:block;margin:6px 0;padding:14px 16px;border-radius:14px;color:#fff!important;font-size:18px;font-weight:800;background:linear-gradient(120deg,#ff7a18,#ff3d81 55%,#8b4de6);text-align:center}
+
+.promo-xmas{font-size:19px;font-style:italic;font-family:'Instrument Serif',Georgia,serif}

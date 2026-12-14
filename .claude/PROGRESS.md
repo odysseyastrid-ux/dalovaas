@@ -51,3 +51,8 @@
 - Clean Express : page express.html (55 $/h Standard, 65 $/h Grand ménage ; autres services à 55 ou 65), formulaire via submit-quote (message « CLEAN EXPRESS »), bouton ⚡ dans le menu de toutes les pages, sitemap. Prix par service dans data-rate de express.html.
 - Express ajouté en base (0041 : services express-standard 55 $/h, express-deep 65 $/h, modifiables dans Réglages → Services ; express.js les lit). Lisibilité : carte prix sombre et textes du haut de la page devis renforcés.
 - Bouton Clean Express : grand pill animé (dégradé orange→rose→violet, pulsation, reflet, éclair) juste avant « Get a quote » dans le menu du haut (28 pages) ; ligne de menu mobile en bannière.
+
+## 14 déc 2026 — adaptation après la conversation Gemini (premiers vrais clients, HomeStars)
+- Prix en base (0042) : Standard 48,80 $/h, Grand ménage 58 $/h, Déménagement 62 $/h (3 h min., 15 % 1er ménage). Les rabais récurrents restent au-dessus du plancher 39,50 $.
+- Aucune TVH facturée (petit fournisseur) : textes « taxes en sus » remplacés par « aucune TVH, prix final » (prices, pp.intro, book, express).
+- Barre violette : ligne de Noël (1–24 déc.). Mon plan : 2 tâches (avis Google cliente Ottawa, seuil 30 000 $ TPS/TVH).

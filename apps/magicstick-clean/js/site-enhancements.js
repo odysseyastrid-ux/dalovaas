@@ -608,6 +608,9 @@
     }
   }
 
+  // Christmas line: December 1 to 24 only.
+  function xmasSeason() { const d = new Date(); return d.getMonth() === 11 && d.getDate() <= 24; }
+
   async function initPromoBar() {
     if (/(admin|pay|concours)\.html$/.test(location.pathname) || document.querySelector('.promo-bar')) return;
     const header = document.querySelector('header');
@@ -641,7 +644,8 @@
             ? `<span>${esc(custom)}</span>`
             : `<span class="promo-bar-long">${t('promo20.text')}</span><span class="promo-bar-short">${t('promo20.short')}</span>`) +
           `<span class="promo-bar-cta">${t('promo20.cta')}</span></span>` +
-          `<span class="promo-item promo-canada"><span class="promo-leaf">\u{1F341}</span> ${t('promo20.canada')}</span></span>`;
+          `<span class="promo-item promo-canada"><span class="promo-leaf">\u{1F341}</span> ${t('promo20.canada')}</span>` +
+          (xmasSeason() ? `<span class="promo-item promo-xmas">${t('promo20.xmas')}</span>` : '') + `</span>`;
         bar.innerHTML = `<a class="promo-bar-link promo-marquee" href="quote.html"><span class="promo-track">${group(false)}${group(true)}${group(true)}</span></a>` +
           `<button type="button" class="promo-bar-close" aria-label="${t('zone.dismiss')}">&times;</button>`;
       }

@@ -2868,3 +2868,26 @@ html{scroll-behavior:auto}
 .form-page .book-option-qty{margin-inline:auto}
 .form-page .file-drop,.form-page .file-drop span{text-align:center;justify-content:center;font-family:'Instrument Serif','Fraunces',Georgia,serif;font-weight:400;font-size:20px}
 .form-page .file-drop-hint{font-size:17px!important;color:#4b5563}
+
+/* Dec 15: nothing sticks out of the white card (borders stay inside), and texts are darker and easier to read */
+.form-page .form-row{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 18px}
+@media (min-width:700px){.form-page .form-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.form-page .quote-form .field,.form-page .pay-card .field{min-width:0;max-width:100%;box-sizing:border-box}
+.form-page .quote-form input:not([type=checkbox]):not([type=radio]),.form-page .quote-form select,.form-page .quote-form textarea,.form-page .pay-card input:not([type=checkbox]):not([type=radio]),.form-page .pay-card select,.form-page .pay-card textarea,.form-page .date-picker-field{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.form-page .freq-hint,.form-page .freq-hint-link{max-width:100%;overflow-wrap:anywhere;text-align:center}
+.form-page .freq-hint-link{display:block;margin-top:4px}
+.form-page .pill-group,.form-page .pills,.form-page [role=group].pill-row,.form-page #bedroomsGroup,.form-page #bathroomsGroup,.form-page #homeTypeGroup,.form-page #petsGroup{justify-content:center}
+.form-page .file-drop,.form-page .file-drop-row .file-drop{align-items:center;text-align:center}
+.form-page .file-drop span,.form-page .file-drop-hint{display:block;text-align:center}
+/* darker, clearer text (the serif font is thin, so colour and a hair of weight compensate) */
+.form-page .field>label,.form-page .field>label span,.form-page .quote-summary,.form-page .quote-summary li,.form-page .quote-summary-title,.form-page .extra-chip,.form-page .pill-btn,.form-page .file-drop,.form-page .file-drop span,.form-page .book-option-name{color:#0b1220;-webkit-text-stroke:.35px currentColor;text-shadow:none}
+.form-page .field>label .optional-tag{color:#374151!important}
+.form-page .quote-form .fine,.form-page .pay-card .fine,.form-page .quote-form p.fine,.form-page .freq-hint,.form-page .file-drop-hint{color:#1f2937!important;-webkit-text-stroke:.3px currentColor;text-shadow:none!important}
+.form-page .quote-summary-price{color:#0f5132!important;-webkit-text-stroke:.35px currentColor;text-shadow:none!important}
+.form-page .quote-summary li b{font-weight:400;-webkit-text-stroke:.7px currentColor}
+.form-page .book-option-price{color:#3730a3;-webkit-text-stroke:.35px currentColor}
+.form-page .lede,.form-page .trust-strip li,.form-page .express-points li{color:#1f2937;-webkit-text-stroke:.3px currentColor}
+.form-page .quote-form input::placeholder,.form-page .quote-form textarea::placeholder{color:#4b5563;opacity:1}
+[data-theme="dark"] .form-page .field>label,[data-theme="dark"] .form-page .field>label span,[data-theme="dark"] .form-page .quote-summary,[data-theme="dark"] .form-page .quote-summary li,[data-theme="dark"] .form-page .quote-summary-title,[data-theme="dark"] .form-page .extra-chip,[data-theme="dark"] .form-page .pill-btn,[data-theme="dark"] .form-page .file-drop,[data-theme="dark"] .form-page .file-drop span,[data-theme="dark"] .form-page .book-option-name,[data-theme="dark"] .form-page .lede{color:#f8fafc}
+[data-theme="dark"] .form-page .quote-form .fine,[data-theme="dark"] .form-page .freq-hint,[data-theme="dark"] .form-page .file-drop-hint,[data-theme="dark"] .form-page .field>label .optional-tag{color:#e2e8f0!important}
+.form-page .quote-form select{font-size:15px;text-overflow:ellipsis}

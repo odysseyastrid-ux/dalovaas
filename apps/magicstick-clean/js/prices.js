@@ -4,7 +4,7 @@
   'use strict';
   const cfg = window.MAGICSTICK_CONFIG || {};
   const url = cfg.SUPABASE_URL, key = cfg.SUPABASE_ANON_KEY;
-  const FALLBACK = 3950; // cents/h, only if the backend can't be reached
+  const FALLBACK = 4880; // cents/h, only if the backend can't be reached
   const OFF = { weekly: 0.125, biweekly: 0.10, monthly: 0.05, once: 0 };
   const lang = () => (window.MagicstickI18N ? window.MagicstickI18N.getLang() : 'en');
   let once = FALLBACK;

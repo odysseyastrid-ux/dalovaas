@@ -70,3 +70,5 @@
 - Formulaires : tout rentre dans la carte (grilles minmax), textes plus foncés, pastilles et zones photo centrées.
 
 - 2026-12-15 Vitesse: video hero 2.6 Mo -> 1 Mo (hero-proof-v3.mp4), chargee apres le load et seulement si visible/connexion correcte (poster sinon); foam-band.webp 418->141 Ko; images sous le pli en lazy; Cache-Control dans vercel.json.
+
+- 2026-12-15 i18n: 765 cles admin.* deplacees dans js/i18n-admin.js (charge seulement par admin.html); i18n.js 258 -> 176 Ko pour le public. Outils tools/*.mjs lisent les deux fichiers.

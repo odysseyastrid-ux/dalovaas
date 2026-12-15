@@ -12,8 +12,9 @@ export function loadStrings() {
     navigator: { language: 'en' }, location: { search: '', pathname: '/' }, URLSearchParams, console };
   ctx.window = ctx; vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(root, 'js/i18n-content.js'), 'utf8'), ctx);
+  vm.runInContext(fs.readFileSync(path.join(root, 'js/i18n-admin.js'), 'utf8'), ctx);
   vm.runInContext(fs.readFileSync(path.join(root, 'js/i18n.js'), 'utf8')
-    .replace('window.MagicstickI18N = { t,', 'window.__S = STRINGS; window.MagicstickI18N = { t,'), ctx);
+    .replace('window.MagicstickI18N = { t,', 'Object.assign(STRINGS, window.MAGICSTICK_I18N_ADMIN || {}); window.__S = STRINGS; window.MagicstickI18N = { t,'), ctx);
   return ctx.__S;
 }
 const S = loadStrings();

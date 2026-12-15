@@ -16,14 +16,36 @@ if (headerFloatsOnPhoto) {
   window.addEventListener('scroll', updateHeaderScrolled, { passive: true });
 }
 
-// The hero's before/after proof clip is decorative background footage —
-// respect prefers-reduced-motion by freezing it on the poster frame instead
-// of autoplaying/looping.
+// The hero's before/after proof clip is decorative footage. To keep the page fast it is NOT
+// downloaded with the page: the poster photo shows first, and the clip is fetched only once the
+// page has finished loading, while it is on screen, and when the visitor is not on a slow or
+// data-saving connection or asking for reduced motion (then the poster simply stays).
 const heroProofVideo = document.getElementById('heroProofVideo');
-if (heroProofVideo && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  heroProofVideo.removeAttribute('autoplay');
-  heroProofVideo.removeAttribute('loop');
-  heroProofVideo.pause();
+if (heroProofVideo) {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const net = navigator.connection || {};
+  const slow = net.saveData || /(^|-)2g$|3g/.test(net.effectiveType || '');
+  if (!reduced && !slow) {
+    let started = false;
+    const start = () => {
+      if (started || !heroProofVideo.dataset.src) return;
+      started = true;
+      heroProofVideo.src = heroProofVideo.dataset.src;
+      heroProofVideo.addEventListener('canplay', () => { const p = heroProofVideo.play(); if (p && p.catch) p.catch(() => {}); }, { once: true });
+      heroProofVideo.load();
+    };
+    const whenIdle = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 1500));
+    if ('IntersectionObserver' in window) {
+      // Play only while visible (saves battery and data).
+      new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!started) return;
+          if (e.isIntersecting) { const p = heroProofVideo.play(); if (p && p.catch) p.catch(() => {}); } else heroProofVideo.pause();
+        });
+      }, { threshold: 0.25 }).observe(heroProofVideo);
+    }
+    if (document.readyState === 'complete') whenIdle(); else window.addEventListener('load', whenIdle, { once: true });
+  }
 }
 
 // "What I offer" sits below the fold, so its attention-grabbing accent-word

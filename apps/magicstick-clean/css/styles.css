@@ -281,7 +281,7 @@
 
   /* ---------- ACTIVE FOAM (splash side bands, js/foam-hero.js) ----------
      #splashShaderBg becomes .foam-root. Inside it, .foam-bands holds two
-     depth planes of a real foam photo (assets/images/foam/foam-band.jpg);
+     depth planes of a real foam photo (assets/images/foam/foam-band.webp);
      .foam-bubbles (a sibling above the scrim) carries a few glassy secondary
      bubbles and the cursor glow. Both
      are masked to the two side bands so the foam never crosses the fridge

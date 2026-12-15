@@ -275,9 +275,9 @@
         id="heroProofVideo"
         poster="assets/images/hero-proof-poster.jpg"
         aria-label="Real before-and-after footage from a Magicstick Clean job"
-        autoplay muted loop playsinline preload="metadata">
-        <source src="assets/videos/hero-proof-v2.mp4" type="video/mp4">
-      </video>
+        data-src="assets/videos/hero-proof-v3.mp4"
+        width="432" height="768"
+        muted loop playsinline preload="none"></video>
       <span class="hero-cover-badge">
         <span class="hero-cover-dot" aria-hidden="true"></span>
         <span data-i18n="home.hero.coverBadge">Real job, no filters</span>
@@ -400,22 +400,22 @@
         <div class="ba-grid">
           <div class="ba-card">
             <div class="ba-pair">
-              <figure class="before"><button class="photo-btn" type="button" data-caption-key="home.gallery.hardwoodBefore"><img width="750" height="1000" src="assets/images/before-hardwood-floor.jpg" alt="Hardwood floor scuffed and dusty before cleaning"></button><figcaption data-i18n="home.gallery.before">BEFORE</figcaption></figure>
-              <figure class="after"><button class="photo-btn" type="button" data-caption-key="home.gallery.hardwoodAfter"><img width="750" height="1000" src="assets/images/after-hardwood-floor.jpg" alt="Hardwood floor restored to a clean, glossy shine after cleaning"></button><figcaption data-i18n="home.gallery.after">AFTER</figcaption></figure>
+              <figure class="before"><button class="photo-btn" type="button" data-caption-key="home.gallery.hardwoodBefore"><img width="750" height="1000" src="assets/images/before-hardwood-floor.jpg" alt="Hardwood floor scuffed and dusty before cleaning" loading="lazy" decoding="async"></button><figcaption data-i18n="home.gallery.before">BEFORE</figcaption></figure>
+              <figure class="after"><button class="photo-btn" type="button" data-caption-key="home.gallery.hardwoodAfter"><img width="750" height="1000" src="assets/images/after-hardwood-floor.jpg" alt="Hardwood floor restored to a clean, glossy shine after cleaning" loading="lazy" decoding="async"></button><figcaption data-i18n="home.gallery.after">AFTER</figcaption></figure>
             </div>
             <div class="ba-label" data-i18n="home.gallery.hardwood">Hardwood floor reset</div>
           </div>
           <div class="ba-card">
             <div class="ba-pair">
-              <figure class="before"><button class="photo-btn" type="button" data-caption-key="home.gallery.bathroomBefore"><img width="750" height="1000" src="assets/images/before-bathroom.jpg" alt="Bathroom toilet and floor with visible grime before cleaning"></button><figcaption data-i18n="home.gallery.before">BEFORE</figcaption></figure>
-              <figure class="after"><button class="photo-btn" type="button" data-caption-key="home.gallery.bathroomAfter"><img width="750" height="1000" src="assets/images/after-bathroom.jpg" alt="Bathroom toilet and floor spotless and disinfected after cleaning"></button><figcaption data-i18n="home.gallery.after">AFTER</figcaption></figure>
+              <figure class="before"><button class="photo-btn" type="button" data-caption-key="home.gallery.bathroomBefore"><img width="750" height="1000" src="assets/images/before-bathroom.jpg" alt="Bathroom toilet and floor with visible grime before cleaning" loading="lazy" decoding="async"></button><figcaption data-i18n="home.gallery.before">BEFORE</figcaption></figure>
+              <figure class="after"><button class="photo-btn" type="button" data-caption-key="home.gallery.bathroomAfter"><img width="750" height="1000" src="assets/images/after-bathroom.jpg" alt="Bathroom toilet and floor spotless and disinfected after cleaning" loading="lazy" decoding="async"></button><figcaption data-i18n="home.gallery.after">AFTER</figcaption></figure>
             </div>
             <div class="ba-label" data-i18n="home.gallery.bathroom">Bathroom deep clean</div>
           </div>
           <div class="ba-card">
             <div class="ba-pair">
-              <figure class="before"><button class="photo-btn" type="button" data-caption-key="home.gallery.fridgeBefore"><img width="750" height="1000" src="assets/images/before-fridge.jpg" alt="Refrigerator interior with spills and stains before cleaning"></button><figcaption data-i18n="home.gallery.before">BEFORE</figcaption></figure>
-              <figure class="after"><button class="photo-btn" type="button" data-caption-key="home.gallery.fridgeAfter"><img width="750" height="1000" src="assets/images/after-fridge.jpg" alt="Refrigerator interior wiped down and sanitized after cleaning"></button><figcaption data-i18n="home.gallery.after">AFTER</figcaption></figure>
+              <figure class="before"><button class="photo-btn" type="button" data-caption-key="home.gallery.fridgeBefore"><img width="750" height="1000" src="assets/images/before-fridge.jpg" alt="Refrigerator interior with spills and stains before cleaning" loading="lazy" decoding="async"></button><figcaption data-i18n="home.gallery.before">BEFORE</figcaption></figure>
+              <figure class="after"><button class="photo-btn" type="button" data-caption-key="home.gallery.fridgeAfter"><img width="750" height="1000" src="assets/images/after-fridge.jpg" alt="Refrigerator interior wiped down and sanitized after cleaning" loading="lazy" decoding="async"></button><figcaption data-i18n="home.gallery.after">AFTER</figcaption></figure>
             </div>
             <div class="ba-label" data-i18n="home.gallery.fridge">Fridge &amp; freezer detail</div>
           </div>
@@ -445,7 +445,7 @@
   <button class="lightbox-close" id="lightboxClose" aria-label="Close photo viewer">&times;</button>
   <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous photo">&#8249;</button>
   <figure class="lightbox-fig">
-    <img id="lightboxImg" src="" alt="">
+    <img id="lightboxImg" src="" alt="" loading="lazy" decoding="async">
     <figcaption id="lightboxCaption"></figcaption>
   </figure>
   <button class="lightbox-next" id="lightboxNext" aria-label="Next photo">&#8250;</button>

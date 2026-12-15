@@ -68,3 +68,5 @@
 - 3e lecture Gemini (15 déc.) : ménage fait par UNE personne (maison 4 ch./3 sdb : 5 h régulier, 8–9 h grand ménage), sous-sol 60 $ confirmé ; messages sans « thank you » générique ni pression ; politique de paiement SANS chèques (Interac, carte, comptant) + signaux d'arnaque notés pour Bulle/Louis (ai_knowledge) ; prices.html mis à jour (pp.good6/7).
 - Politique de paiement précisée : pas de chèque pour les particuliers ; les entreprises peuvent payer par chèque (prices.html, ai_knowledge Louis/Bulle, CLAUDE.md).
 - Formulaires : tout rentre dans la carte (grilles minmax), textes plus foncés, pastilles et zones photo centrées.
+
+- 2026-12-15 Vitesse: video hero 2.6 Mo -> 1 Mo (hero-proof-v3.mp4), chargee apres le load et seulement si visible/connexion correcte (poster sinon); foam-band.webp 418->141 Ko; images sous le pli en lazy; Cache-Control dans vercel.json.

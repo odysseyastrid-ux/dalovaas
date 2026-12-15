@@ -43,6 +43,24 @@
           "value": "default-src 'self'; script-src 'self' 'sha256-6r4mx4zQ0eqh5UworK2jZaknb8EbiMIYPcHQVOyQftA=' 'sha256-APAo2W2QYcNR0yXJspZVu/EY5XpgW+Is/r83jE1qKFI=' https://js.stripe.com https://cdnjs.cloudflare.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' https://siqpcnhfpseorjuwfrop.supabase.co wss://siqpcnhfpseorjuwfrop.supabase.co https://*.stripe.com https://*.stripe.network; frame-src https://js.stripe.com https://hooks.stripe.com https://*.stripe.network https://www.google.com https://challenges.cloudflare.com; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
         }
       ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/(js|css)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=86400"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -53,7 +71,12 @@
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "magicstickclean.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "magicstickclean.vercel.app"
+        }
+      ],
       "destination": "https://magicstickclean.ca/:path*",
       "permanent": true
     },

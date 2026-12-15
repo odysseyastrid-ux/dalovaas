@@ -1,7 +1,7 @@
 // ActiveFoamHero — replaces the splash's WebGL warp shader with interactive
 // detergent foam in the two side bands around the before/after fridge photo.
 //
-// The foam body is a real photographic texture (assets/images/foam/foam-band.jpg:
+// The foam body is a real photographic texture (assets/images/foam/foam-band.webp:
 // dense wet violet / lavender / indigo suds with electric-blue glossy bubbles on a
 // deep indigo ground, already in the site palette). It is layered across two depth
 // planes for parallax, overlaid with a few glassy secondary bubbles and a cursor
@@ -22,7 +22,7 @@
   if (!gate || !root) return;
   const photo = gate.querySelector('.splash-photo');
 
-  const FOAM_SRC = 'assets/images/foam/foam-band.jpg';
+  const FOAM_SRC = 'assets/images/foam/foam-band.webp';
   const mq = (q) => window.matchMedia(q);
   const reduceMotion = mq('(prefers-reduced-motion: reduce)').matches;
   const canHover = mq('(hover: hover) and (pointer: fine)').matches;

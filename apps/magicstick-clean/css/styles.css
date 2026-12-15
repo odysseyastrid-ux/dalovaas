@@ -2827,3 +2827,44 @@ body{ transition:background-color .35s ease, color .35s ease; }
 @media (max-width:520px){.book-option{padding:10px 12px;gap:8px}.book-option-price{font-size:15px}}
 .pay-card .field,.pay-card .book-options{min-width:0;max-width:100%}
 .book-option-name{flex-basis:100px}
+
+/* Booking, quote and express pages (Dec 15, 2026): everything centered, the site's serif font on texts,
+   and every note readable on the white card. */
+.form-page h1,.form-page .lede,.form-page .express-kicker,.form-page .express-price,.form-page .fine,.form-page .trust-strip,.form-page .field>label,.form-page .quote-summary-title{text-align:center}
+.form-page h1{margin-inline:auto}
+.form-page .lede{margin-inline:auto;max-width:34ch}
+.form-page .trust-strip,.form-page .express-points{justify-content:center}
+.form-page .express-points{margin-inline:auto;width:fit-content;max-width:100%}
+.form-page .express-points li{justify-content:flex-start}
+.form-page .quote-form,.form-page .pay-card{margin-inline:auto}
+.form-page .field>label,.form-page .field>label span{display:block;font-family:'Instrument Serif','Fraunces',Georgia,serif;font-weight:400;font-size:22px;line-height:1.15;color:#111827}
+.form-page .field>label .optional-tag{display:inline;font-size:17px;color:#6b7280}
+.form-page .quote-form .fine,.form-page .pay-card .fine,.form-page .quote-form p.fine{font-family:'Instrument Serif','Fraunces',Georgia,serif;font-size:18px;line-height:1.3;color:#4b5563!important;text-shadow:none!important;opacity:1}
+.form-page .extras-grid{justify-content:center}
+.form-page .extra-chip,.form-page .pill-btn{font-family:'Instrument Serif','Fraunces',Georgia,serif;font-size:20px;font-weight:400}
+.form-page .book-option{justify-content:center;text-align:center;gap:12px}
+.form-page .book-option-name{flex:0 1 auto;text-align:center;font-family:'Instrument Serif','Fraunces',Georgia,serif;font-size:22px;font-weight:400;line-height:1.1}
+.form-page .book-option-price{margin-left:0;font-family:'Instrument Serif','Fraunces',Georgia,serif;font-size:21px;font-weight:400;color:#4b3bd6}
+.form-page .quote-summary,.form-page .quote-summary li{font-family:'Instrument Serif','Fraunces',Georgia,serif;font-size:20px}
+.form-page .quote-summary{text-align:center}
+.form-page .quote-summary ul{justify-items:center}
+.form-page .book-total{text-align:center}
+.form-page .book-total strong{font-family:'Instrument Serif','Fraunces',Georgia,serif;font-size:34px;font-weight:400}
+.form-page .cta-arrow{margin-inline:auto}
+.form-page #bookError,.form-page #expressError,.form-page .field-error{text-align:center}
+[data-theme="dark"] .form-page .field>label,[data-theme="dark"] .form-page .field>label span,[data-theme="dark"] .form-page .book-option-name{color:#f3f4f6}
+[data-theme="dark"] .form-page .quote-form .fine,[data-theme="dark"] .form-page .pay-card .fine{color:#cbd5e1!important}
+[data-theme="dark"] .form-page .book-option-price{color:#c4b5fd}
+.form-page .lede,.form-page .quote-form p,.form-page .trust-strip li,.form-page .trust-review,.form-page .trust-review blockquote,.form-page .trust-review figcaption,.form-page .express-points li,.form-page .express-price,.form-page .express-kicker{font-family:'Instrument Serif','Fraunces',Georgia,serif;font-weight:400}
+.form-page .lede{font-size:clamp(22px,5.4vw,26px);line-height:1.25;color:#4b5563}
+.form-page .trust-strip li{font-size:19px}
+.form-page .express-points li{font-size:21px}
+.form-page .trust-review{text-align:center;border-left:0;border-top:3px solid #4b3bd6;border-radius:14px}
+.form-page .trust-review blockquote{font-size:22px;line-height:1.3}
+.form-page .quote-form p{font-size:19px}
+html{scroll-behavior:auto}
+.form-page .book-option{flex-direction:row;flex-wrap:wrap;row-gap:2px}
+.form-page .book-option-price{flex:1 0 100%;text-align:center;margin:0;font-size:20px}
+.form-page .book-option-qty{margin-inline:auto}
+.form-page .file-drop,.form-page .file-drop span{text-align:center;justify-content:center;font-family:'Instrument Serif','Fraunces',Georgia,serif;font-weight:400;font-size:20px}
+.form-page .file-drop-hint{font-size:17px!important;color:#4b5563}

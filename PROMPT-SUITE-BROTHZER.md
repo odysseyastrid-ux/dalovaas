@@ -13,6 +13,7 @@ CARTE DU PROJET
   - agent.js : agent navigateur (SNAPSHOT_JS, handOver = attente de connexion par Louis)
   - preload.js : liste blanche des canaux IPC
   - lib/ : web-search, followup (reprise « continue »), sites-connus (TradingView, Gmail…), trader, colleagues (COMBIs), skills, permissions (BLOCKED), telephone, ntfy, maj (mises à jour auto)
+  - docs/AGENTS-DANS-MES-APPS.md : architecture des COMBIs dans les applications
   - ui/ : app.js, pages.js, creatures.js
   - scripts/ : verif.js, demarrer.vbs + demarrer.ps1 (icône silencieuse), raccourci.ps1, mettre-a-jour.ps1
   - skills/brothzer/ : skills du Trader
@@ -31,10 +32,11 @@ DÉJÀ FAIT (derniers commits)
 - c75ab19 : « recommence » et « continue » reprennent le trade, au lieu de chercher le mot sur le web
 - 0932baa : un trade sur un site nommé passe en mode agent (l'onglet s'ouvre) ; « continue » saute les « Rapport : … » des appels
 - Test local (Electron sous Xvfb + faux Ollama qui renvoie l action « done ») : « effectu un trade sur tradding view » ouvre bien fr.tradingview.com en mode agent
+- d17067f : docs/AGENTS-DANS-MES-APPS.md (travail de 22 h) : l'architecture seulement, rien de codé. Elle donne les 4 règles, les pièces déjà en place, le cycle lire > trier > préparer > prévenir > Louis clique, et ce que le COMBI fait seul ou laisse à Louis dans Gmail, WhatsApp, TradingView, Instagram, Reddit, Telegram, Messenger, Facebook et la Messagerie.
 
 EN ATTENTE
 1. Continuer le test local : la reprise « continue » après connexion, la vraie page de connexion TradingView, les autres sites connus. Ensuite, Louis doit tester : nouvelle discussion avec le Trader, « effectue un trade sur TradingView », se connecter lui-même, puis « continue ». Réparer ce que ses captures montrent.
-2. Rédiger docs/AGENTS-DANS-MES-APPS.md : l'architecture seulement, pour des COMBIs qui vivent dans Gmail, WhatsApp, TradingView, Instagram, Reddit, Telegram, Messenger, Facebook et sa messagerie.
+2. Demander à Louis par quelle application commencer à construire AGENTS-DANS-MES-APPS (proposition : Gmail, puis WhatsApp), puis suivre la section 6 du document.
 3. Question à Louis : utilise-t-il Expo Go ou une application installée sur le téléphone ? Dans Expo Go, l'appairage peut se perdre.
 
 RÈGLES (obligatoires)

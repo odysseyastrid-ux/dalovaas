@@ -29,9 +29,11 @@ DÉJÀ FAIT (derniers commits)
 - 94b88b6 : connexion attendue pour de vrai ; « fais le » reprend la demande
 - 31562fd : « tradding view » ouvre TradingView directement ; plus de « quels mots-clés ? »
 - c75ab19 : « recommence » et « continue » reprennent le trade, au lieu de chercher le mot sur le web
+- 0932baa : un trade sur un site nommé passe en mode agent (l'onglet s'ouvre) ; « continue » saute les « Rapport : … » des appels
+- Test local (Xvfb + faux Ollama $S/t/faux-trader.js) : « effectu un trade sur tradding view » ouvre bien fr.tradingview.com en mode agent
 
 EN ATTENTE
-1. Louis doit tester : nouvelle discussion avec le Trader, « effectue un trade sur TradingView », se connecter lui-même, puis « continue ». Réparer ce que ses captures montrent.
+1. Continuer le test local : la reprise « continue » après connexion, la vraie page de connexion TradingView, les autres sites connus. Ensuite, Louis doit tester : nouvelle discussion avec le Trader, « effectue un trade sur TradingView », se connecter lui-même, puis « continue ». Réparer ce que ses captures montrent.
 2. Rédiger docs/AGENTS-DANS-MES-APPS.md : l'architecture seulement, pour des COMBIs qui vivent dans Gmail, WhatsApp, TradingView, Instagram, Reddit, Telegram, Messenger, Facebook et sa messagerie.
 3. Question à Louis : utilise-t-il Expo Go ou une application installée sur le téléphone ? Dans Expo Go, l'appairage peut se perdre.
 

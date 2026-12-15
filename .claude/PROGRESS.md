@@ -74,3 +74,5 @@
 - 2026-12-15 i18n: 765 cles admin.* deplacees dans js/i18n-admin.js (charge seulement par admin.html); i18n.js 258 -> 176 Ko pour le public. Outils tools/*.mjs lisent les deux fichiers.
 
 - 2026-12-15 Recherche IA: llms.txt remis a jour (vrais tarifs, 15%, express, extras, paiement), prix ecrits dans le HTML de prices.html (les robots IA ne lancent pas le JS), JSON-LD priceRange/paymentAccepted/knowsAbout. Achat de faux avis Google refuse (interdit).
+
+- 2026-12-15 Mot avis Google: print/mot-avis-google.pdf (4 cartes par page Letter, QR vers le lien d avis). Test live: 25 pages OK.

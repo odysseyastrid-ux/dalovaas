@@ -76,3 +76,5 @@
 - 2026-12-15 Recherche IA: llms.txt remis a jour (vrais tarifs, 15%, express, extras, paiement), prix ecrits dans le HTML de prices.html (les robots IA ne lancent pas le JS), JSON-LD priceRange/paymentAccepted/knowsAbout. Achat de faux avis Google refuse (interdit).
 
 - 2026-12-15 Mot avis Google: print/mot-avis-google.pdf (4 cartes par page Letter, QR vers le lien d avis). Test live: 25 pages OK.
+
+- 2026-12-15 SEO moteurs: meta robots (max-image-preview), theme-color, og + JSON-LD Service pour book/express; mot avis Google + QR dans print/mot-avis-google.pdf (QR verifie).

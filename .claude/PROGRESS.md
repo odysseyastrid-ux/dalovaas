@@ -82,3 +82,4 @@
 ## [2026-12-15] "since 2005" removed from location pages
 - Did: removed every "since 2005 / depuis 2005" claim (location-{clarence-rockland,ottawa,gatineau,orleans}.html + loc.story / loc.whyTitle / loc.card4.t in js/i18n.js). Now "based in Rockland / basée à Rockland", "Trusted by local homeowners", "Locally owned / Entreprise locale".
 - Decisions: owner asked on Dec 15 to remove "since 2005" (supersedes the Dec 1 note). Do not put a founding year back without asking her.
+- [2026-12-15] Owner asked to name only Louis: "created by Louis and Dama" → "created by Louis" (EN/FR, 4 location pages + i18n.js).

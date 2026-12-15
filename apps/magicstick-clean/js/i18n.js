@@ -216,7 +216,7 @@
     'loc.areaEyebrow': { en: 'Our service area', fr: 'Notre zone de service' },
     'loc.areaTitle': { en: 'We clean near you', fr: 'On nettoie près de chez vous' },
     'loc.storyTitle': { en: 'Our story', fr: 'Notre histoire' },
-    'loc.story': { en: 'Magicstick Clean is a local business created by Louis and Dama, based in Rockland. We live and work here, we reply the same day, and you get a clear price before anything is booked.', fr: 'Magicstick Clean est une entreprise locale créée par Louis et Dama, basée à Rockland. Nous vivons et travaillons ici, nous répondons le jour même et vous recevez un prix clair avant toute réservation.' },
+    'loc.story': { en: 'Magicstick Clean is a local business created by Louis, based in Rockland. We live and work here, we reply the same day, and you get a clear price before anything is booked.', fr: 'Magicstick Clean est une entreprise locale créée par Louis, basée à Rockland. Nous vivons et travaillons ici, nous répondons le jour même et vous recevez un prix clair avant toute réservation.' },
     'loc.team': { en: 'Local team · Bilingual · Insured', fr: 'Équipe locale · Bilingue · Assurée' },
     'loc.whyEyebrow': { en: 'Why choose Magicstick Clean?', fr: 'Pourquoi choisir Magicstick Clean ?' },
     'loc.whyTitle': { en: 'Trusted by local homeowners', fr: 'La confiance des propriétaires d’ici' },

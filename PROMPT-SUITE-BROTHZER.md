@@ -30,7 +30,7 @@ DÉJÀ FAIT (derniers commits)
 - 31562fd : « tradding view » ouvre TradingView directement ; plus de « quels mots-clés ? »
 - c75ab19 : « recommence » et « continue » reprennent le trade, au lieu de chercher le mot sur le web
 - 0932baa : un trade sur un site nommé passe en mode agent (l'onglet s'ouvre) ; « continue » saute les « Rapport : … » des appels
-- Test local (Xvfb + faux Ollama $S/t/faux-trader.js) : « effectu un trade sur tradding view » ouvre bien fr.tradingview.com en mode agent
+- Test local (Electron sous Xvfb + faux Ollama qui renvoie l action « done ») : « effectu un trade sur tradding view » ouvre bien fr.tradingview.com en mode agent
 
 EN ATTENTE
 1. Continuer le test local : la reprise « continue » après connexion, la vraie page de connexion TradingView, les autres sites connus. Ensuite, Louis doit tester : nouvelle discussion avec le Trader, « effectue un trade sur TradingView », se connecter lui-même, puis « continue ». Réparer ce que ses captures montrent.

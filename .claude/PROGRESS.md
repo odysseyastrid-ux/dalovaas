@@ -88,3 +88,5 @@
 ## [2026-12-16] Ottawa section + FAQ on post-construction and Airbnb pages (owner asked, "optimise pour les IA / GEO")
 - Did: service-post-construction-cleaning.html and service-airbnb-cleaning.html get an Ottawa/Orléans section (2 paragraphs) + 5-question FAQ before the closing H2, keys pcx.* / abx.* in js/i18n-content.js (EN/FR), FAQPage JSON-LD in <head>, Orléans added to areaServed.
 - Decisions: only facts already on the site or in llms.txt (rates $50/h post-construction, $39.50/h Airbnb, 3 h min, no HST, laundry $25/load, 24 h re-clean, same-day reply). No unconfirmed neighbourhoods or delays. If a rate changes in the dashboard, update pcx.a1 / abx.a1 and the FAQPage JSON-LD too (they are static).
+
+- 2026-12-16 Rabais 15% jamais pour clients HomeStars (calculateur admin 0% par defaut, Louis/Bulle informes). Site public inchange.

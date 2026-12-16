@@ -83,3 +83,7 @@
 - Did: removed every "since 2005 / depuis 2005" claim (location-{clarence-rockland,ottawa,gatineau,orleans}.html + loc.story / loc.whyTitle / loc.card4.t in js/i18n.js). Now "based in Rockland / basée à Rockland", "Trusted by local homeowners", "Locally owned / Entreprise locale".
 - Decisions: owner asked on Dec 15 to remove "since 2005" (supersedes the Dec 1 note). Do not put a founding year back without asking her.
 - [2026-12-15] Owner corrected the founder name to one name: "created by Louis Dama" / "créée par Louis Dama" (not "Louis and Dama", not "Louis" alone). 4 location pages + i18n.js.
+
+## [2026-12-16] Ottawa section + FAQ on post-construction and Airbnb pages (owner asked, "optimise pour les IA / GEO")
+- Did: service-post-construction-cleaning.html and service-airbnb-cleaning.html get an Ottawa/Orléans section (2 paragraphs) + 5-question FAQ before the closing H2, keys pcx.* / abx.* in js/i18n-content.js (EN/FR), FAQPage JSON-LD in <head>, Orléans added to areaServed.
+- Decisions: only facts already on the site or in llms.txt (rates $50/h post-construction, $39.50/h Airbnb, 3 h min, no HST, laundry $25/load, 24 h re-clean, same-day reply). No unconfirmed neighbourhoods or delays. If a rate changes in the dashboard, update pcx.a1 / abx.a1 and the FAQPage JSON-LD too (they are static).

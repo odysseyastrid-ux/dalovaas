@@ -78,3 +78,5 @@
 - 2026-12-15 Mot avis Google: print/mot-avis-google.pdf (4 cartes par page Letter, QR vers le lien d avis). Test live: 25 pages OK.
 
 - 2026-12-15 SEO moteurs: meta robots (max-image-preview), theme-color, og + JSON-LD Service pour book/express; mot avis Google + QR dans print/mot-avis-google.pdf (QR verifie).
+
+- 2026-12-16 Gemini #4: ai_knowledge client (EN) + owner (content_fr) mis a jour (petit appartement, stationnement, acces, avis, ton), owner-agent v7 (fenetre des notes 6000 -> 9500). Rabais 15% NON retire du site (a confirmer avec elle).

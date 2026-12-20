@@ -284,9 +284,9 @@ async function rebooks(rows: Q[]) {
       fr ? `Bonjour ${first(q.name)} !` : `Hi ${first(q.name)}!`,
       fr
         ? ["Ça fait quelques semaines depuis votre dernier ménage avec nous. Voulez-vous le refaire ?",
-          "Avec des visites régulières, le tarif à l’heure baisse : −5 % chaque mois, −10 % aux deux semaines, −12,5 % chaque semaine. Aucune TVH, jamais."]
+          "Avec des visites régulières, le tarif à l’heure baisse : −5 % chaque mois, −10 % aux deux semaines, −15 % chaque semaine. Aucune TVH, jamais."]
         : ["It has been a few weeks since your last cleaning with us. Would you like to book another one?",
-          "With regular visits the hourly rate goes down: 5% off monthly, 10% off every two weeks, 12.5% off weekly. No HST, ever."],
+          "With regular visits the hourly rate goes down: 5% off monthly, 10% off every two weeks, 15% off weekly. No HST, ever."],
       fr, { href: `${SITE}/book.html`, label: fr ? "Réserver un ménage" : "Book a cleaning" });
     if (ok) n++; else await release(q.id, "rebook_sent_at");
   }

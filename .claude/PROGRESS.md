@@ -91,3 +91,4 @@
 
 - 2026-12-16 Rabais 15% jamais pour clients HomeStars (calculateur admin 0% par defaut, Louis/Bulle informes). Site public inchange.
 - 2026-12-21: Standard Cleaning page: section 'What's not included' (EN/FR); Louis/Bulle notes: safety limits, own products, no 'before tax'.
+- 2026-12-21: Terms rewritten (48h/50% cancellation, 3h min, no HST, extras, cheques, parking, 24h re-clean, 72h damage); FAQ + llms.txt + Louis/Bulle aligned.

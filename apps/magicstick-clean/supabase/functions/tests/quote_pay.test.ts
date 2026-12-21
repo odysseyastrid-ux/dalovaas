@@ -244,3 +244,16 @@ Deno.test("book_standard adds options priced from the table (not discounted, qua
   assert.equal(row.quoted_amount_cents, 13430 + 3500 + 14000);
   assert.match(row.quote_note, /Options/);
 });
+
+Deno.test("book_standard can book a deep cleaning (rate from the table, up to 10 h) and refuses unknown services", async () => {
+  seed();
+  state.table("services").push({ id: "deep", base_price_cents: 17400, duration_minutes: 180, active: true });
+  const r = await call(booking({ service: "deep", hours: 9 }));
+  assert.equal(r.status, 200);
+  const row = state.table("quote_requests").find((q) => q.pay_code === r.json.code)!;
+  assert.equal(row.service, "Deep Cleaning");
+  assert.equal(row.quoted_amount_cents, 44370); // 9 h x $58 = $522, -15% first cleaning
+  assert.equal((await call(booking({ service: "deep", hours: 11 }))).json.error, "invalid_hours");
+  assert.equal((await call(booking({ service: "express-standard" }))).json.error, "invalid_service");
+  assert.equal((await call(booking({ service: "standard", hours: 9 }))).json.error, "invalid_hours");
+});

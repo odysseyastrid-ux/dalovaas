@@ -13,6 +13,8 @@
   const err = $('bookError');
   const MIN_RATE = 3950;
   let rateCents = null;
+  const MAX_HOURS = { standard: 8, deep: 10, 'move-in-out': 10, airbnb: 8 };
+  const service = () => ($('bService') ? $('bService').value : 'standard');
 
   const money = (cents) => new Intl.NumberFormat(lang() === 'fr' ? 'fr-CA' : 'en-CA', { style: 'currency', currency: 'CAD' }).format(cents / 100);
   const hours = () => parseFloat($('bHours').value) || 3;
@@ -73,7 +75,7 @@
 
   async function loadRate() {
     try {
-      const res = await fetch(`${cfg.SUPABASE_URL}/rest/v1/services?id=eq.standard&select=base_price_cents,duration_minutes`, {
+      const res = await fetch(`${cfg.SUPABASE_URL}/rest/v1/services?id=eq.${service()}&select=base_price_cents,duration_minutes`, {
         headers: { apikey: cfg.SUPABASE_ANON_KEY },
       });
       const [sv] = await res.json();
@@ -82,7 +84,6 @@
       rateCents = MIN_RATE;
     }
     renderTotal();
-    loadOptions();
   }
 
   const guard = window.MagicstickFormGuard ? window.MagicstickFormGuard.attach($('bookFormGuard')) : () => 'ok';
@@ -119,7 +120,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          action: 'book_standard', lang: lang(), name: $('bName').value.trim(), phone, email,
+          action: 'book_standard', service: service(), lang: lang(), name: $('bName').value.trim(), phone, email,
           address: $('bAddress').value.trim(), zone: $('bZone').value, preferred_date: date,
           preferred_time: $('bTime').value, frequency: $('bFrequency').value, hours: hours(), message: $('bMessage').value.trim(),
           addons: Object.entries(picked).filter(([, q]) => q > 0).map(([id, qty]) => ({ id, qty })),
@@ -129,7 +130,7 @@
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.code) { location.href = `pay.html?code=${data.code}&lang=${lang()}`; return; }
       if (res.ok) { form.reset(); err.textContent = t('book.err.unavailable'); err.hidden = false; return; }
-      const key = { invalid_date: 'book.dateErr', rate_limited: 'pay.err.tooMany', invalid_phone: 'form.phoneOrEmailErr', invalid_email: 'form.emailErr', invalid_contact: 'form.phoneOrEmailErr' }[data.error] || 'book.err.unavailable';
+      const key = { invalid_date: 'book.dateErr', rate_limited: 'pay.err.tooMany', invalid_phone: 'form.phoneOrEmailErr', invalid_email: 'form.emailErr', invalid_contact: 'form.phoneOrEmailErr', invalid_hours: 'book.err.unavailable' }[data.error] || 'book.err.unavailable';
       err.textContent = t(key);
       err.hidden = false;
     } catch (_) {
@@ -140,8 +141,20 @@
     }
   });
 
+  function syncHours() {
+    const max = MAX_HOURS[service()] || 8;
+    [...$('bHours').options].forEach((o) => { const on = parseFloat(o.value) <= max; o.hidden = !on; o.disabled = !on; });
+    if (parseFloat($('bHours').value) > max) $('bHours').value = String(max);
+  }
+  if ($('bService')) {
+    const wanted = new URLSearchParams(location.search).get('service');
+    if (wanted && MAX_HOURS[wanted]) $('bService').value = wanted;
+    $('bService').addEventListener('change', () => { syncHours(); rateCents = null; renderTotal(); loadRate(); });
+    syncHours();
+  }
   $('bHours').addEventListener('change', renderTotal);
   document.addEventListener('magicstick:langchange', () => { renderOptions(); renderTotal(); });
   document.addEventListener('magicstick:langchange', renderTotal);
   loadRate();
+  loadOptions();
 })();

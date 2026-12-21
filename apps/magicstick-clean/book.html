@@ -6,15 +6,15 @@
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 <link rel="icon" type="image/png" sizes="96x96" href="assets/images/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
-<title data-i18n="title.book">Book a standard cleaning online | Magicstick Clean</title>
-<meta name="description" content="Book a standard house cleaning in Clarence-Rockland, Ottawa or Gatineau and pay securely online.">
+<title data-i18n="title.book">Book and pay a cleaning online | Magicstick Clean</title>
+<meta name="description" content="Book and pay online for a standard, deep, move-in/move-out or Airbnb cleaning in Clarence-Rockland, Ottawa or Gatineau.">
 <link rel="canonical" href="https://magicstickclean.ca/book.html">
 <meta name="theme-color" content="#4b1fb3">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Magicstick Clean">
-<meta property="og:title" content="Book a standard cleaning online | Magicstick Clean">
-<meta property="og:description" content="Book a standard house cleaning in Clarence-Rockland, Ottawa or Gatineau and pay securely online.">
+<meta property="og:title" content="Book and pay a cleaning online | Magicstick Clean">
+<meta property="og:description" content="Book and pay online for a standard, deep, move-in/move-out or Airbnb cleaning in Clarence-Rockland, Ottawa or Gatineau.">
 <meta property="og:url" content="https://magicstickclean.ca/book.html">
 <meta property="og:image" content="https://magicstickclean.ca/assets/images/family-with-dog.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -94,9 +94,9 @@
 
 <section class="hero" style="padding:72px 0 88px;">
   <div class="wrap" style="display:block;max-width:720px;margin:0 auto;">
-    <h1 style="font-size:40px;" data-i18n="book.title">Book a standard cleaning</h1>
-    <p class="lede" data-i18n="book.lede">Regular upkeep for kitchens, bathrooms, floors and dusting. Choose your day and how long, see your price, and pay securely online.</p>
-    <p class="fine" data-i18n-html="book.other">Deep clean, move-in/move-out, post-construction or office? <a href="quote.html">Get a free personalized quote &rarr;</a></p>
+    <h1 style="font-size:40px;" data-i18n="book.title">Book and pay online</h1>
+    <p class="lede" data-i18n="book.lede">Choose your service, day and how long, see your price, and pay securely online. Regular upkeep, deep cleaning, move-in/move-out or Airbnb turnover.</p>
+    <p class="fine" data-i18n-html="book.other">Office, post-construction or windows? <a href="quote.html">Get a free personalized quote &rarr;</a></p>
 
 <ul class="trust-strip">
   <li data-i18n="trust.sameDay">Reply the same day</li>
@@ -110,6 +110,15 @@
   <figcaption>★★★★★ Luffy M. · <span data-i18n="trust.googleReview">Google review</span></figcaption>
 </figure>
     <form id="bookForm" class="quote-form pay-card" novalidate>
+      <div class="field">
+        <label for="bService" data-i18n="book.service">Service</label>
+        <select id="bService">
+          <option value="standard" data-i18n="book.svc.standard">Standard cleaning</option>
+          <option value="deep" data-i18n="book.svc.deep">Deep cleaning</option>
+          <option value="move-in-out" data-i18n="book.svc.move">Move-in / move-out cleaning</option>
+          <option value="airbnb" data-i18n="book.svc.airbnb">Airbnb / short-term rental turnover</option>
+        </select>
+      </div>
       <div class="form-row">
         <div class="field">
           <label for="bName" data-i18n="form.name">Name</label>
@@ -177,8 +186,9 @@
           <option value="3">3 h</option><option value="3.5">3.5 h</option><option value="4" selected>4 h</option>
           <option value="4.5">4.5 h</option><option value="5">5 h</option><option value="6">6 h</option>
           <option value="7">7 h</option><option value="8">8 h</option>
+          <option value="9" hidden disabled>9 h</option><option value="10" hidden disabled>10 h</option>
         </select>
-        <p class="fine" data-i18n="book.hoursHint">As a guide: about 3 h for a small home or condo, 4 h for 1,000–1,500 sq ft, 4 to 5 h for a 4-bedroom house, 5 to 6 h for a larger house. 3-hour minimum.</p>
+        <p class="fine" data-i18n="book.hoursHint">As a guide, for a regular clean: about 3 h for a small home or condo, 4 h for 1,000–1,500 sq ft, 4 to 5 h for a 4-bedroom house, 5 to 6 h for a larger house. A deep clean or move-out takes about 1.5 to 2 times longer (4-bedroom house: 8 to 9 h). 3-hour minimum.</p>
       </div>
       <div class="field" id="bookOptionsField" hidden>
         <label><span data-i18n="book.options">Options</span> <span class="optional-tag" data-i18n="common.optional">(optional)</span></label>

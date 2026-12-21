@@ -154,7 +154,16 @@ export function partnerDue(q: Record<string, unknown>) {
   return { ...base, amount_cents: total, part: "estimate", paid: false, deposit_paid: true };
 }
 
-export function hoursOk(h: number) { return Number.isFinite(h) && h >= 3 && h <= 8 && Math.round(h * 2) === h * 2; }
+export function hoursOk(h: number, max = 8) { return Number.isFinite(h) && h >= 3 && h <= max && Math.round(h * 2) === h * 2; }
+
+// Services that can be booked and paid directly on book.html (rate read from the services table).
+// Others (commercial, windows, post-construction, outdoor) stay on the free personalized quote.
+export const BOOKABLE: Record<string, { label: string; fr: string; max: number }> = {
+  standard: { label: "Standard Cleaning", fr: "Ménage standard", max: 8 },
+  deep: { label: "Deep Cleaning", fr: "Ménage en profondeur", max: 10 },
+  "move-in-out": { label: "Move-In / Move-Out Cleaning", fr: "Ménage de déménagement", max: 10 },
+  airbnb: { label: "Airbnb & Short-Term Rental Turnover", fr: "Ménage Airbnb", max: 8 },
+};
 
 async function bookStandard(req: Request, body: Record<string, unknown>): Promise<Response> {
   if (str(body.website, 200)) return json({ code: null, ok: true }); // honeypot: pretend, save nothing
@@ -166,6 +175,9 @@ async function bookStandard(req: Request, body: Record<string, unknown>): Promis
   const date = str(body.preferred_date, 10);
   const time = str(body.preferred_time, 40);
   const hours = Number(body.hours);
+  const svcId = str(body.service, 30) || "standard";
+  const svc = Object.prototype.hasOwnProperty.call(BOOKABLE, svcId) ? BOOKABLE[svcId] : null;
+  if (!svc) return json({ error: "invalid_service" }, 400);
   const message = str(body.message, 2000);
   const lang = body.lang === "en" ? "en" : "fr";
   const frequency = FREQUENCIES.includes(str(body.frequency, 20)) ? str(body.frequency, 20) : "One-time";
@@ -176,7 +188,7 @@ async function bookStandard(req: Request, body: Record<string, unknown>): Promis
   if (!address) return json({ error: "invalid_address" }, 400);
   if (!ZONES.includes(zone)) return json({ error: "invalid_zone" }, 400);
   if (!TIME_WINDOWS.includes(time)) return json({ error: "invalid_time" }, 400);
-  if (!hoursOk(hours)) return json({ error: "invalid_hours" }, 400);
+  if (!hoursOk(hours, svc.max)) return json({ error: "invalid_hours" }, 400);
   const today = new Date(Date.now() - 5 * 3600_000).toISOString().slice(0, 10); // Eastern-ish
   const max = new Date(Date.now() + 180 * 86400_000).toISOString().slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date <= today || date > max) return json({ error: "invalid_date" }, 400);
@@ -190,7 +202,7 @@ async function bookStandard(req: Request, body: Record<string, unknown>): Promis
   if (limit === "limited") return json({ error: "rate_limited" }, 429);
 
   const { data: sv, error: svErr } = await supabase.from("services")
-    .select("base_price_cents, duration_minutes, active").eq("id", "standard").maybeSingle();
+    .select("base_price_cents, duration_minutes, active").eq("id", svcId).maybeSingle();
   if (svErr || !sv || !sv.active) return json({ error: "unavailable" }, 503);
   const rate = Math.max(MIN_RATE_CENTS, Math.round(sv.base_price_cents / ((sv.duration_minutes || 180) / 60)));
   // Returning client = this phone or email already paid a quote.
@@ -223,14 +235,14 @@ async function bookStandard(req: Request, body: Record<string, unknown>): Promis
   const hoursTxt = String(hours).replace(".", lang === "fr" ? "," : ".");
   const promo = returning ? "" : (lang === "fr" ? ` Rabais premier ménage −15 % inclus (prix régulier ${cad(fullAmount, "fr")}).` : ` First-cleaning 15% off included (regular price ${cad(fullAmount, "en")}).`);
   const optTxt = optionLines.length ? (lang === "fr" ? ` Options : ${optionLines.join(", ")} (${cad(optionsCents, "fr")}).` : ` Options: ${optionLines.join(", ")} (${cad(optionsCents, "en")}).`) : "";
-  const note = (lang === "fr" ? `Ménage standard de ${hoursTxt} h, le ${date} (${time}).` : `Standard cleaning, ${hoursTxt} h, on ${date} (${time}).`) + promo + optTxt;
+  const note = (lang === "fr" ? `${svc.fr} de ${hoursTxt} h, le ${date} (${time}).` : `${svc.label}, ${hoursTxt} h, on ${date} (${time}).`) + promo + optTxt;
   let code = "";
   let row: { id: string } | null = null;
   for (let i = 0; i < 3 && !row; i++) {
     code = newPayCode();
     const { data, error } = await supabase.from("quote_requests").insert({
       name, contact: phone || email, phone: phone || null, email: email || null, address, zone,
-      service: "Standard Cleaning", frequency, preferred_date: date, preferred_time: time,
+      service: svc.label, frequency, preferred_date: date, preferred_time: time,
       message, source: "booking", lang, status: "new",
       quoted_amount_cents: amount, quote_note: note, quoted_at: new Date().toISOString(), pay_code: code,
     }).select("id").single();
@@ -238,8 +250,8 @@ async function bookStandard(req: Request, body: Record<string, unknown>): Promis
     row = data;
   }
   if (!row) return json({ error: "unavailable" }, 503);
-  await sendEmail(OWNER_EMAIL, `Réservation en ligne : ménage standard (${name})`, [
-    `${name} a réservé un ménage standard en ligne.`, "",
+  await sendEmail(OWNER_EMAIL, `Réservation en ligne : ${svc.fr.toLowerCase()} (${name})`, [
+    `${name} a réservé : ${svc.fr.toLowerCase()} en ligne.`, "",
     `Date souhaitée : ${date} (${time})`, `Fréquence : ${({ "One-time": "une fois", Weekly: "chaque semaine", Biweekly: "aux deux semaines", Monthly: "chaque mois" } as Record<string, string>)[frequency]}`, `Durée : ${hoursTxt} h`, `Prix : ${cad(amount, "fr")}${returning ? "" : ` (−15 % premier ménage, prix régulier ${cad(fullAmount, "fr")})`}`,
     `Téléphone : ${phone || "Non précisé"}`, `Courriel : ${email || "Non précisé"}`,
     `Adresse : ${address}`, `Zone : ${zone}`, `Langue du client : ${lang === "fr" ? "français" : "anglais"}`, "",
@@ -248,7 +260,7 @@ async function bookStandard(req: Request, body: Record<string, unknown>): Promis
     "Confirmez la date avec lui : https://magicstickclean.ca/admin.html",
   ].join("\n"), email || undefined);
   if (email) {
-    const m = priceMessage({ name, service: lang === "fr" ? "Ménage standard" : "Standard cleaning", quoted_amount_cents: amount, quote_note: note, pay_code: code, lang });
+    const m = priceMessage({ name, service: lang === "fr" ? svc.fr : svc.label, quoted_amount_cents: amount, quote_note: note, pay_code: code, lang });
     await sendEmail(email, lang === "fr" ? "Magicstick Clean : votre réservation" : "Magicstick Clean: your booking", m.text, OWNER_EMAIL);
   }
   return json({ ok: true, code, first_discount: !returning });

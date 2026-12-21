@@ -94,3 +94,4 @@
 - 2026-12-21: Terms rewritten (48h/50% cancellation, 3h min, no HST, extras, cheques, parking, 24h re-clean, 72h damage); FAQ + llms.txt + Louis/Bulle aligned.
 - 2026-12-21: Terms s2: 15% first-cleaning offer (direct clients only, one per household, not Express/third-party).
 - 2026-12-21: book.html: choose standard/deep/move-in-out/airbnb and pay online (quote-pay v10); prices.html: Express + outdoor rows; llms/Louis/Bulle aligned.
+- 2026-12-21: Terms s4: removed 'insurance coming soon' claim.

@@ -129,7 +129,7 @@ async function buildContext(sb: any) {
     "PARTNER AGENCIES:", ...((partners.data ?? []) as any[]).map((p) => `${p.name}: $${(p.hourly_rate_cents / 100).toFixed(2)}/h, deposit ${p.deposit_percent}% before the job, balance due ${p.payment_terms_days} days after${p.active === false ? " (inactive)" : ""}`),
     "",
     `GROWTH CHECKLIST done keys: ${growthDone.join(", ") || "none"} (other keys: signup-taskrabbit, signup-homestars, signup-bark, group-rockland, group-rockland-info, profile-text, fb-post).`,
-    `INTERNAL RATES (never published on the site): ${svc.join("; ") || "-"}; 3-hour minimum; owner's floor $39.50/h; recurring plans 5% / 10% / 12.5% off (monthly / biweekly / weekly); first cleaning 15% off (one per household); no HST charged.`,
+    `INTERNAL RATES (never published on the site): ${svc.join("; ") || "-"}; 3-hour minimum; owner's floor $39.50/h; recurring plans 5% / 10% / 15% off (monthly / biweekly / weekly); first cleaning 15% off (one per household); no HST charged.`,
     `GIFT CARDS: ${giftRows.length} cards, ${giftRows.filter((g) => g.status === "active").length} active, sold online ${money(giftRows.filter((g) => g.source === "online").reduce((s, g) => s + (g.initial_cents || 0), 0))}; new gift-card requests: ${giftReq.count ?? 0}.`,
     `TEAM: ${((staff.data ?? []) as any[]).filter((e) => e.active !== false).map((e) => first(e.name)).join(", ") || "owner only"}; new job applicants: ${jobs.count ?? 0}.`,
     `LEADS (consented, subscribed): ${leads.count ?? 0}. WEBSITE VISITS (30 days): ${views.count ?? 0}.`,

@@ -2891,3 +2891,18 @@ html{scroll-behavior:auto}
 [data-theme="dark"] .form-page .field>label,[data-theme="dark"] .form-page .field>label span,[data-theme="dark"] .form-page .quote-summary,[data-theme="dark"] .form-page .quote-summary li,[data-theme="dark"] .form-page .quote-summary-title,[data-theme="dark"] .form-page .extra-chip,[data-theme="dark"] .form-page .pill-btn,[data-theme="dark"] .form-page .file-drop,[data-theme="dark"] .form-page .file-drop span,[data-theme="dark"] .form-page .book-option-name,[data-theme="dark"] .form-page .lede{color:#f8fafc}
 [data-theme="dark"] .form-page .quote-form .fine,[data-theme="dark"] .form-page .freq-hint,[data-theme="dark"] .form-page .file-drop-hint,[data-theme="dark"] .form-page .field>label .optional-tag{color:#e2e8f0!important}
 .form-page .quote-form select{font-size:15px;text-overflow:ellipsis}
+
+/* Dark-theme fixes (Dec 21, 2026 audit): price cards, booking options, trust strip, cookie link */
+html[data-theme="dark"] body .trust-strip li{background:#111827!important;color:#f3f4f6!important}
+html[data-theme="dark"] body .trust-strip li::before{color:#a5b4fc!important}
+html[data-theme="dark"] .price-card:not(.price-card-main){background:#1a1f27;color:#e5e7eb;border-color:rgba(255,255,255,.14)}
+html[data-theme="dark"] .price-card:not(.price-card-main) h2{color:#f3f4f6}
+html[data-theme="dark"] .price-card:not(.price-card-main) .price-num,html[data-theme="dark"] .price-card:not(.price-card-main) .price-num span,html[data-theme="dark"] .price-card:not(.price-card-main) li{color:#e5e7eb}
+html[data-theme="dark"] .price-card:not(.price-card-main) small{color:#cbd5e1}
+html[data-theme="dark"] .book-option{background:#1a1f27;color:#f3f4f6;border-color:rgba(255,255,255,.18)}
+html[data-theme="dark"] .book-option:has(input[type=checkbox]:checked){background:rgba(109,74,255,.28);border-color:#8b7bff}
+html[data-theme="dark"] .book-option-name{color:#f3f4f6}
+html[data-theme="dark"] .book-option-qty{background:#111827;color:#f3f4f6;border-color:rgba(255,255,255,.25)}
+html[data-theme="dark"] .cookie-para a{color:#c4b5fd}
+html[data-theme="dark"] .express-points li{color:#f3f4f6!important}
+html[data-theme="dark"] .form-page .quote-summary-price{color:#7fe0ab!important}

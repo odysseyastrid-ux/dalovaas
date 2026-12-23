@@ -2906,3 +2906,9 @@ html[data-theme="dark"] .book-option-qty{background:#111827;color:#f3f4f6;border
 html[data-theme="dark"] .cookie-para a{color:#c4b5fd}
 html[data-theme="dark"] .express-points li{color:#f3f4f6!important}
 html[data-theme="dark"] .form-page .quote-summary-price{color:#7fe0ab!important}
+
+/* "I'm not a robot" box: some form pages style every label as a block, which stretched the tick into a wide ellipse. */
+.field .human-box,.form-page .human-box,label.human-box{display:flex!important;flex-direction:row;align-items:center}
+.human-box .human-tick{display:block;width:26px;min-width:26px;flex:0 0 26px}
+.human-box .human-copy{display:flex;flex-direction:column}
+.human-box .human-text,.human-box .human-status{user-select:none}

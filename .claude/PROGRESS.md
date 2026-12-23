@@ -96,3 +96,4 @@
 - 2026-12-21: book.html: choose standard/deep/move-in-out/airbnb and pay online (quote-pay v10); prices.html: Express + outdoor rows; llms/Louis/Bulle aligned.
 - 2026-12-21: Terms s4: removed 'insurance coming soon' claim.
 - 2026-12-21: Audit in Chromium: dark-theme fixes (price cards, booking options, trust strip, express points, cookie link).
+- Dec 23: fixed stretched 'not a robot' box (label display:block on form pages); real CAPTCHA (Turnstile) needs owner's site key + secret
